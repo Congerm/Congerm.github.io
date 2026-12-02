@@ -33,170 +33,171 @@
     ]
   },
   {
-    "objectID": "articles/stat469-company-growth.html",
-    "href": "articles/stat469-company-growth.html",
-    "title": "VistaLux 2025 Growth Projections",
+    "objectID": "articles/pead-report.html",
+    "href": "articles/pead-report.html",
+    "title": "Post-Earnings Announcement Drift in S&P 500 Companies, 2015–2025",
     "section": "",
-    "text": "A forecasting study presented as RevealJS slides: quarterly growth for the fictional company VistaLux is modeled from macroeconomic predictors (income, production, savings, unemployment) using Facebook Prophet and a dynamic regression with ARIMA errors, then projected through 2025.\n\nSlides: Company-Growth-slides.pdf\nSource: Company Growth.qmd · _compute.R\nR Prophet Time Series RevealJS",
+    "text": "Do stock prices fully adjust on the day of an earnings announcement, or does a measurable post-announcement window remain? This report examines the behavior of stock-return variance in the days surrounding SEC quarterly and annual filings for S&P 500 companies from 2015 to 2025, applying the cumulative sum of squares methodology of Inclan & Tiao (1994) within a functional data framework.\nWritten as the final project for BYU’s advanced technical-writing course — a professionally formatted analytical report with a letter of transmittal, executive summary, figures, and an MLA 9 bibliography.\n\n\n\nRead it: Full report (PDF)\nAnalysis code is private — available on request. pead_analysis.R reproduces every figure.\nStatistics Finance R Technical Writing\n\n\n\n\nThe supporting pipeline: filing dates and prices come from the Post-Earnings Drift data acquisition project; the functional-data analysis is written up separately in FDA — Filings & Intraday Returns.\nData Acquisition SEC EDGAR",
     "crumbs": [
       "Home",
       "Articles",
-      "VistaLux 2025 Growth Projections"
+      "Post-Earnings Announcement Drift in S&P 500 Companies, 2015–2025"
     ]
   },
   {
-    "objectID": "articles/stat250-clt.html",
-    "href": "articles/stat250-clt.html",
-    "title": "Central Limit Theorem Group Project",
+    "objectID": "articles/blog-data-acquisition.html",
+    "href": "articles/blog-data-acquisition.html",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
     "section": "",
-    "text": "Simulation-based demonstrations of the Central Limit Theorem: repeated sampling from binomial and gamma populations, convergence visualizations, and group reports/presentations.\nLarge binary artifacts (.zip, .Rda &gt;5MB) were excluded from the archive — see LARGE-FILES-EXCLUDED.md in the project folder.\n\nReports: Binomial report Gamma report\nSource: CentralLimitTheoremReport.qmd · main.R · proj1.R\nR Simulation Group",
+    "text": "This dataset comes from two sources: Yahoo Finance’s API for historical prices on every company currently traded on the NASDAQ, and the SEC EDGAR API for the dates those companies filed annual and quarterly reports. EDGAR keys companies by CIK rather than ticker, so I also used a small lookup API to translate ticker symbols into CIKs before requesting filings.\nI then combined the two sources into a single dataset designed to answer my question.",
     "crumbs": [
       "Home",
       "Articles",
-      "Central Limit Theorem Group Project"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/index.html",
-    "href": "articles/index.html",
-    "title": "Articles",
+    "objectID": "articles/blog-data-acquisition.html#introduction",
+    "href": "articles/blog-data-acquisition.html#introduction",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
     "section": "",
-    "text": "Report-style work: technical reports, statistical write-ups, and blog posts. Interactive apps and pipelines live under Projects.\n\n\n\n\n\n\n\n\n\n\n\n\n\nApply Function VS Vectorized Operations\n\n\nPandas .apply() vs vectorized operations — when row-wise apply is fine and when vectorization wins on speed.\n\n\n\n\n\n\n\n\n\nData Acquisition For Reporting Analysis\n\n\nBuilding the SEC filings + price dataset behind the post-earnings drift study — yfinance, EDGAR, and CIK resolution.\n\n\n\n\n\n\n\n\n\nPost-Earnings Announcement Drift in S&P 500 Companies, 2015–2025\n\n\nTechnical research report: does return variance stay elevated after SEC filings? CUSUM variance-change detection inside a functional data framework.\n\n\n\n\n\n\n\n\n\nCentral Limit Theorem Group Project\n\n\nSTAT 250 group project — simulation studies of the CLT for binomial and gamma sampling distributions, with reports and RevealJS presentations.\n\n\n\n\n\n\n\n\n\nHousing Regression (STAT 330)\n\n\nMultiple linear regression final project — model selection, diagnostics, and validation on housing data in R.\n\n\n\n\n\n\n\n\n\nVistaLux 2025 Growth Projections\n\n\nSTAT 469 time-series project — forecasting quarterly company growth with Prophet and dynamic regression (ARIMA errors) on macro predictors.\n\n\n\n\n\n\n\n\n\nEducation Data Article\n\n\nSTAT 469 independent-investigation article analyzing education data — Quarto report with PDF output.\n\n\n\n\n\n\n\n\n\nHow Income Relates to Restaurant Spending\n\n\nSTAT 469 consulting-style report — GAMLSS with splines on Food Demand Survey data: eating-out spending rises quickly then levels off, and gets less predictable at high…\n\n\n\n\n\n\n\n\n\nFunctional Data Analysis — Filings & Intraday Returns\n\n\nSTAT 495R final project applying FDA (FPCA, functional regression) to intraday price curves around SEC filings.\n\n\n\n\n\nNo matching items",
-    "crumbs": [
-      "Home",
-      "Articles"
-    ]
-  },
-  {
-    "objectID": "articles/blog-apply-vs-vectorized.html",
-    "href": "articles/blog-apply-vs-vectorized.html",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "In Class I have been learning about how to utilize Pandas in my data cleaning and analysis. One of the earliest functions we learned is the .apply() function. This is a super useful function that we can use to make changes to all of our rows in one call.\nThe downside is, it isn’t always the most efficient. This often wont make a huge difference but if we are working with large data sets, it can cut your run time down by a lot.\nIn this article, I hope to explain:\n\nHow does .apply() work?\nWhen should we use it?\nWhat is the alternative?\n\nHaving an understanding of apply() and its shortcomings will help you spend less time waiting on your computer and make you a better Data Scientist\n\n\n\n\nThe .apply() function takes another function and applies it to each row or column in a Series or DataFrame.\nIf it sounds like a loop, that’s because it kind of is one.\n\n.apply() executes Python code row-by-row.\n\nThis is the main shortcoming, rather than doing things all at once, its going through, one at a time and this takes time while simultaneously not allowing your computer to work as hard as it could using other methods.This is why the difference is much more noticeable on larger datasets.\n\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"score\": [72, 88, 95, 60, 83]\n})\n\ndef pass_fail(x):\n    return \"Pass\" if x &gt;= 70 else \"Fail\"\n\ndf[\"result\"] = df[\"score\"].apply(pass_fail)\ndf\nThis is a great use for apply(), it keeps the code intuitive and since it isn’t very large, we dont even notice the extra time it takes.\n\n\n\n\n\n.apply() makes the most sense when:\n\nWhen your logic is complex and hard to vectorize\nYou have conditional transformations\nYou are in the EDA phase of your analysis\nYour dataset is small enough that you aren’t worried about how long it takes\n\n\n\ndef categorize(score):\n    if score &gt;= 90:\n        return \"A\"\n    elif score &gt;= 80:\n        return \"B\"\n    elif score &gt;= 70:\n        return \"C\"\n    else:\n        return \"Below C\"\n\ndf[\"grade\"] = df[\"score\"].apply(categorize)\ndf\nSimilarly to the previous example, this helps the code to be easy to read and understand.\n\n\n\n\n\nThe biggest issue is size.\n.apply() as mentioned before works almost like a loop, meaning it performs the operations over and over where as other methods can do it all at once. It still does it very quickly so unless you’re dealing with hundreds of rows it probably wont be a problem but sometimes we are working with millions of rows and that can have a huge difference.\nAn example of .apply() not being ideal is finding a mean:\n\\[\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i\n\\]\nBeing able to write it as a simple formula is a big hint that alternative options will be feasible and doing something like this in a loop will take forever. So what are your options?\n\n\n\n\nBringing us back to Linear algebra and using vectors can help us do some of our computations way more efficiently.\nYou may be thinking that this is great for numbers but we can also use it with boolean data.\n\n\ndf[\"result_vectorized\"] = df[\"score\"] &gt;= 70\ndf\nThis adds a new column to our dataframe which we can compare to our earlier results, this time it returns True or False which is a little bit less readable but often we would want it that way anyway. Another limitation is that our grade column is going to be much harder to replicate. As you can see by the code though, once you’re familiar with how it works, its more concise and easier to read.\nThe reason this is so much faster is because it converts the columns into vectors and does everything all at once rather than every row individually.\nSince optimization can be really important, Pandas has published official documentation to improve performance. Link Here.\n\n\n\n\n\n{fig-alt=“Image comparing loops (Apply function) vs vectorized logic}\nFigure: Vectorized operations operate on entire arrays at once, rather than looping through rows individually.\n\n\n\n\nBefore using the .apply() function:\n\nIs this logic simple?\nIs there a built-in Pandas function for this?\nWould a Boolean response work?\n\nIf you answer yes to any of these, consider avoiding .apply()\n\n\n\n\n.apply() is great and extremely useful in many ways but it isn’t the best tool for every job.\nSteps to take:\n\nUtilize built-in Pandas methods whenever possible\n\nTry Vectorized operations\nUse .apply() for complex custom transformations\n\nEven if you’re currently working with smaller data where efficiency isn’t a huge priority, consider practicing more efficient methods to build those skills and to be ready for larger datasets.",
+    "text": "This dataset comes from two sources: Yahoo Finance’s API for historical prices on every company currently traded on the NASDAQ, and the SEC EDGAR API for the dates those companies filed annual and quarterly reports. EDGAR keys companies by CIK rather than ticker, so I also used a small lookup API to translate ticker symbols into CIKs before requesting filings.\nI then combined the two sources into a single dataset designed to answer my question.",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#introduction",
-    "href": "articles/blog-apply-vs-vectorized.html#introduction",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "In Class I have been learning about how to utilize Pandas in my data cleaning and analysis. One of the earliest functions we learned is the .apply() function. This is a super useful function that we can use to make changes to all of our rows in one call.\nThe downside is, it isn’t always the most efficient. This often wont make a huge difference but if we are working with large data sets, it can cut your run time down by a lot.\nIn this article, I hope to explain:\n\nHow does .apply() work?\nWhen should we use it?\nWhat is the alternative?\n\nHaving an understanding of apply() and its shortcomings will help you spend less time waiting on your computer and make you a better Data Scientist",
+    "objectID": "articles/blog-data-acquisition.html#motivating-question",
+    "href": "articles/blog-data-acquisition.html#motivating-question",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Motivating question",
+    "text": "Motivating question\n\nDo stock prices fully adjust on the day of an earnings announcement, or is there post-earnings drift?\n\nEarnings announcements move prices — that part is not in question. For a long time, the accepted view was that prices keep adjusting for weeks after the report; that lingering adjustment is the “post-earnings drift.” More recently, with reports circulating instantly, some argue the market absorbs the news much faster — possibly within the first day.\nMy aim is to compare adjustment speed in pre-2010 markets against 2010–2025 and test whether the difference is statistically significant.",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#how-does-.apply-work",
-    "href": "articles/blog-apply-vs-vectorized.html#how-does-.apply-work",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "The .apply() function takes another function and applies it to each row or column in a Series or DataFrame.\nIf it sounds like a loop, that’s because it kind of is one.\n\n.apply() executes Python code row-by-row.\n\nThis is the main shortcoming, rather than doing things all at once, its going through, one at a time and this takes time while simultaneously not allowing your computer to work as hard as it could using other methods.This is why the difference is much more noticeable on larger datasets.\n\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"score\": [72, 88, 95, 60, 83]\n})\n\ndef pass_fail(x):\n    return \"Pass\" if x &gt;= 70 else \"Fail\"\n\ndf[\"result\"] = df[\"score\"].apply(pass_fail)\ndf\nThis is a great use for apply(), it keeps the code intuitive and since it isn’t very large, we dont even notice the extra time it takes.",
+    "objectID": "articles/blog-data-acquisition.html#data-sources",
+    "href": "articles/blog-data-acquisition.html#data-sources",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Data sources",
+    "text": "Data sources\n\nSEC EDGAR API — filing types (10-K, 10-Q, …) and filing dates\nYahoo Finance (yfinance) — historical daily prices\n\nBoth are widely used in financial research and publicly accessible, and I stayed within each API’s documented usage guidelines.\n\nSEC EDGAR API\nThe SEC exposes EDGAR through a public API; I used it for filing types and filing dates.\nSEC EDGAR API documentation\n\n\nYahoo Finance\nPrices came from Yahoo Finance via the yfinance Python package rather than raw HTTP requests.\nyfinance on GitHub",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#when-to-use-.apply",
-    "href": "articles/blog-apply-vs-vectorized.html#when-to-use-.apply",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": ".apply() makes the most sense when:\n\nWhen your logic is complex and hard to vectorize\nYou have conditional transformations\nYou are in the EDA phase of your analysis\nYour dataset is small enough that you aren’t worried about how long it takes\n\n\n\ndef categorize(score):\n    if score &gt;= 90:\n        return \"A\"\n    elif score &gt;= 80:\n        return \"B\"\n    elif score &gt;= 70:\n        return \"C\"\n    else:\n        return \"Below C\"\n\ndf[\"grade\"] = df[\"score\"].apply(categorize)\ndf\nSimilarly to the previous example, this helps the code to be easy to read and understand.",
+    "objectID": "articles/blog-data-acquisition.html#storing-the-data",
+    "href": "articles/blog-data-acquisition.html#storing-the-data",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Storing the data",
+    "text": "Storing the data\nI saved each company’s prices as its own CSV (&lt;ticker&gt;.csv), so the directory itself is the index. Filing dates went into a single JSON file keyed by ticker, with an entry per document type and its list of dates.",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#when-.apply-could-be-the-wrong-choice",
-    "href": "articles/blog-apply-vs-vectorized.html#when-.apply-could-be-the-wrong-choice",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "The biggest issue is size.\n.apply() as mentioned before works almost like a loop, meaning it performs the operations over and over where as other methods can do it all at once. It still does it very quickly so unless you’re dealing with hundreds of rows it probably wont be a problem but sometimes we are working with millions of rows and that can have a huge difference.\nAn example of .apply() not being ideal is finding a mean:\n\\[\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i\n\\]\nBeing able to write it as a simple formula is a big hint that alternative options will be feasible and doing something like this in a loop will take forever. So what are your options?",
+    "objectID": "articles/blog-data-acquisition.html#combining-the-datasets",
+    "href": "articles/blog-data-acquisition.html#combining-the-datasets",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Combining the datasets",
+    "text": "Combining the datasets\nTo build the dataset, I loaded the filing dates, looped over tickers, and for each filing date joined in the company’s price CSV. For every filing I recorded five values:\n\nthe percent change in price on the filing day\nthe percent change the day after\nthe average percent change over days 2–4\nthe average percent change over days 5–10\nthe average percent change over days 11–30\n\nEach filing becomes one row with those columns plus the ticker and date.",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#vectorization",
-    "href": "articles/blog-apply-vs-vectorized.html#vectorization",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "Bringing us back to Linear algebra and using vectors can help us do some of our computations way more efficiently.\nYou may be thinking that this is great for numbers but we can also use it with boolean data.\n\n\ndf[\"result_vectorized\"] = df[\"score\"] &gt;= 70\ndf\nThis adds a new column to our dataframe which we can compare to our earlier results, this time it returns True or False which is a little bit less readable but often we would want it that way anyway. Another limitation is that our grade column is going to be much harder to replicate. As you can see by the code though, once you’re familiar with how it works, its more concise and easier to read.\nThe reason this is so much faster is because it converts the columns into vectors and does everything all at once rather than every row individually.\nSince optimization can be really important, Pandas has published official documentation to improve performance. Link Here.",
+    "objectID": "articles/blog-data-acquisition.html#overview-of-the-final-dataset",
+    "href": "articles/blog-data-acquisition.html#overview-of-the-final-dataset",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Overview of the final dataset",
+    "text": "Overview of the final dataset\n\nRows: 186,386\nColumns: 7\n\n\nData dictionary\n\n\n\n\n\n\n\nFeature\nDescription\n\n\n\n\nticker\nStock ticker symbol\n\n\nfiling_date\nDate the filing was submitted to the SEC\n\n\nclose_pct_day0\nPercent change in price on the day of filing\n\n\nclose_pct_day1\nPercent change in price on the day after filing\n\n\nmean_close_pct_days2_4\nAverage percent change over days 2–4 after filing\n\n\nmean_close_pct_days5_10\nAverage percent change over days 5–10 after filing\n\n\nmean_close_pct_days11_30\nAverage percent change over days 11–30 after filing",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#visualizing-the-difference",
-    "href": "articles/blog-apply-vs-vectorized.html#visualizing-the-difference",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "{fig-alt=“Image comparing loops (Apply function) vs vectorized logic}\nFigure: Vectorized operations operate on entire arrays at once, rather than looping through rows individually.",
+    "objectID": "articles/blog-data-acquisition.html#cleaning-and-transformations",
+    "href": "articles/blog-data-acquisition.html#cleaning-and-transformations",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Cleaning and transformations",
+    "text": "Cleaning and transformations\n\nConverted the JSON filing data to CSV\nNormalized all dates to one format\nFiltered filing types to quarterly and annual reports only",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#just-to-reiterate",
-    "href": "articles/blog-apply-vs-vectorized.html#just-to-reiterate",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": "Before using the .apply() function:\n\nIs this logic simple?\nIs there a built-in Pandas function for this?\nWould a Boolean response work?\n\nIf you answer yes to any of these, consider avoiding .apply()",
+    "objectID": "articles/blog-data-acquisition.html#data-quality-considerations",
+    "href": "articles/blog-data-acquisition.html#data-quality-considerations",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Data quality considerations",
+    "text": "Data quality considerations\n\nMissing data\n\nSome companies have incomplete price history\nCompanies listed at different times, so history depth varies a lot\n\n\n\nCoverage\nLimited to companies traded on the NASDAQ with available price history and SEC filings.",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "articles/blog-apply-vs-vectorized.html#conclusion",
-    "href": "articles/blog-apply-vs-vectorized.html#conclusion",
-    "title": "Apply Function VS Vectorized Operations",
-    "section": "",
-    "text": ".apply() is great and extremely useful in many ways but it isn’t the best tool for every job.\nSteps to take:\n\nUtilize built-in Pandas methods whenever possible\n\nTry Vectorized operations\nUse .apply() for complex custom transformations\n\nEven if you’re currently working with smaller data where efficiency isn’t a huge priority, consider practicing more efficient methods to build those skills and to be ready for larger datasets.",
+    "objectID": "articles/blog-data-acquisition.html#reproducibility-and-code",
+    "href": "articles/blog-data-acquisition.html#reproducibility-and-code",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Reproducibility and code",
+    "text": "Reproducibility and code\nAll of the collection code is public:\nGitHub repository — project code\nIt includes the API collection scripts, the cleaning and transformation steps, and the dataset-generation code — a good starting point if you’re building a similar dataset.",
     "crumbs": [
       "Home",
       "Articles",
-      "Apply Function VS Vectorized Operations"
+      "Data Acquisition for the Earnings-Drift Analysis"
     ]
   },
   {
-    "objectID": "projects/stat286-pokemon.html",
-    "href": "projects/stat286-pokemon.html",
-    "title": "Pokemon Battle Simulator",
+    "objectID": "articles/blog-data-acquisition.html#further-resources",
+    "href": "articles/blog-data-acquisition.html#further-resources",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Further resources",
+    "text": "Further resources\n\nSEC EDGAR company filings\nSEC API documentation\nyfinance library",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#conclusion",
+    "href": "articles/blog-data-acquisition.html#conclusion",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe takeaway: these datasets are more accessible than they look. Two public APIs and some careful joining gets you a genuinely novel dataset — and a real question to answer with it.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "projects/utah-housing.html",
+    "href": "projects/utah-housing.html",
+    "title": "Utah Housing Analysis",
     "section": "",
-    "text": "Simulates Pokemon battles and analyzes outcome distributions — p1_pokemon_battle.py plus Quarto render-to-PDF write-ups.\n\nWrite-up: Pokemon_Proj_set(42).pdf\nSource: p1_pokemon_battle.py · Pokemon_proj.qmd\nPython Simulation",
+    "text": "An end-to-end look at Utah housing data: cleaning, exploration, and modeling in utah_housing_analysis.ipynb, plus a small app (app.py) for interactive exploration.\n\nLive site: congerm.github.io/Utah_Housing_Project\nSource: app.py · utah_housing_analysis.ipynb · full repo\nPython EDA uv",
     "crumbs": [
       "Home",
       "Projects",
-      "Pokemon Battle Simulator"
-    ]
-  },
-  {
-    "objectID": "projects/is303-hair-salon.html",
-    "href": "projects/is303-hair-salon.html",
-    "title": "Hair Salon Manager (IS 303)",
-    "section": "",
-    "text": "A small business-management app built with a team for IS 303: it imports starting data from Excel into SQLite (p3_data_import.py), models the domain in p3_db_classes.py, and provides check-in and manager-tool flows (p3_check_in.py, p3_manager_tools.py).\n\nSource: p3_db_classes.py · p3_check_in.py · p3_data_import.py · p3_manager_tools.py\nPython SQLite Group",
-    "crumbs": [
-      "Home",
-      "Projects",
-      "Hair Salon Manager (IS 303)"
+      "Utah Housing Analysis"
     ]
   },
   {
@@ -204,7 +205,7 @@
     "href": "projects/index.html",
     "title": "Projects",
     "section": "",
-    "text": "Apps, pipelines, and interactive work — each page links to the project folder in the monorepo’s projects/ directory (or its own repository). Report-style analysis and writing lives under Articles.",
+    "text": "Apps, pipelines, and interactive work — each page links to its folder in the monorepo or to its own repository. Report-style analysis and writing lives under Articles.",
     "crumbs": [
       "Home",
       "Projects"
@@ -215,7 +216,7 @@
     "href": "projects/index.html#elsewhere-on-github",
     "title": "Projects",
     "section": "Elsewhere on GitHub",
-    "text": "Elsewhere on GitHub\nProjects that live in their own repositories — some with their own deployed sites:\n\n\n\nUtah Housing Project\nSTAT 386 final project — its own Quarto site with docs, tutorial, and a technical report. Also archived in projects/utah-housing.\nLive site · Repo\nPython Quarto Live site\n\n\n\n\nStat 386 Portfolio\nThe Quarto portfolio site this one grew out of — includes the original blog posts now ported under Articles.\nLive site · Repo\nQuarto Live site\n\n\n\n\nGC Analysis\nThe upstream repo for the GC Analysis project — the monorepo copy is the fuller local version.\nRepo\nPython NLP\n\n\n\n\nStat 386 Project Example\nEarly STAT 386 work — General Conference analysis notebook, predecessor to the GC Analysis project.\nRepo\nPython Jupyter",
+    "text": "Elsewhere on GitHub\nProjects that live in their own repositories — some with their own deployed sites:\n\n\n\nUtah Housing Project\nSTAT 386 final project — its own Quarto site with docs, tutorial, and a technical report. Also archived in projects/utah-housing.\nLive site · Repo\nPython Quarto Live site\n\n\n\n\nGC Analysis\nThe upstream repo for the GC Analysis project — the monorepo copy is the fuller local version.\nRepo\nPython NLP",
     "crumbs": [
       "Home",
       "Projects"
@@ -262,7 +263,7 @@
     "href": "projects/data-portal.html#the-solution",
     "title": "A Permission-Aware Market & News Data Portal",
     "section": "The Solution",
-    "text": "The Solution\n\nThe database\nThe design is implemented on Supabase in three data schemas plus a published API surface:\n\n\n\n\n\n\n\nSchema\nContents\n\n\n\n\nstocks\nexchanges, companies, securities, index_memberships, daily_prices, sec_filings, earnings_events, analyst_consensus, insiders, insider_transactions\n\n\nnews\noutlets, articles (metadata only), article_tickers, sentiment_scores, article_embeddings, embedding_projections\n\n\napp\nroles, users, role_permissions, sessions, watchlist_entries — application plumbing (auth + member watchlists), outside the domain model\n\n\nportal\n~20 SECURITY DEFINER functions — the only surface the browser can call — plus a private portal_cache materialized view for precomputed trends\n\n\n\nForeign keys tie the graph together exactly as the diagram shows: every fact table references securities.ticker; article_tickers joins articles.id to securities.ticker (the TickerMention association class); sentiment_scores references a mention. The member watchlist (app.watchlist_entries) joins each signed-in user to the securities they follow — an application record kept deliberately thin, since the domain itself doesn’t model accounts.\nThe permission layer is table-driven: app.role_permissions maps each role to resource patterns (schema.*, schema.table, schema.table.column) with levels none &lt; derived &lt; read &lt; write, most specific rule wins. Guest sees the public columns, member adds derived trends, admin sees raw values.\nFor grading, a standalone, re-runnable build script (is302_schema.sql) creates an equivalent is302 schema implementing the domain model (the stocks + news tables), indexes on the commonly filtered columns (ticker, dates, article/source links), a reporting view that joins articles → mentions → sentiment → securities → outlets into one per-ticker news summary, and sample data for every table.\n\n\nThe application\nThe portal is a static Quarto site on GitHub Pages. Every chart calls a portal.* RPC; sections that need a higher tier are simply not rendered for lower tiers.\n\n\n\nPage\nWho\nWhat it shows\n\n\n\n\nSign-in\neveryone\nSupabase Auth email+password login, or “continue as guest”\n\n\nPortal home\neveryone\ncards for each section, filtered by what your tier may see; tier badge + sign-in/out\n\n\nStocks\nguest+\nS&P 500 sector composition, SEC filings per month by form type, listings by exchange — plus a live ERD of the schema built from the permission-aware catalog\n\n\n\nmember\nsector price trend (indexed to 100), earnings beat/miss heat map, analyst rating mix, insider buy/sell direction — all server-derived\n\n\n\nmember\nwatchlist form: add/remove tickers to a personal watchlist, saved to the database\n\n\n\nadmin\nraw OHLCV chart + table for any ticker\n\n\nNews\nguest+\narticle volume by outlet, weekly sentiment trend, top-mentioned tickers, and an interactive UMAP embedding map of the whole corpus (click a point to open the article)\n\n\n\nadmin\narticle detail with per-mention sentiment rationales\n\n\nCombined\nguest+\nsector-level news sentiment; member adds “% of sentiment-labelled mentions followed by an up move over 1/5/20 days”\n\n\nSQL & Map\nguest+\nfull data dictionary + ERD for your tier\n\n\n\nadmin\nread-only SQL console (single SELECT, enforced read-only in the function itself)\n\n\n\nQuality view — the embedding map is the flagship view: every article in the corpus as a 2-D point, colored by outlet, clickable to the publisher’s page. Form — the member watchlist (add a ticker with an optional note; the row is written to app.watchlist_entries). Dashboard — the Stocks page is a summary dashboard of composition, filings, listings, and member trend panels; the Combined page is the cross-dataset dashboard.\nThe sign-in view — the only gate in the app. “Continue as guest” hands the browser the anonymous role; a member or admin login mints a Supabase Auth session and upgrades the tier badge:\n\n\n\nSign-in page\n\n\nThe portal hub after landing: each card is a section, and the guest tier only sees the cards its permissions cover — the same card grid grows for members and admins:\n\n\n\nPortal home as a guest\n\n\nThe Stocks dashboard as a guest — S&P 500 sector composition with the tier badge visible (“GUEST / Browsing as guest”). Members get additional derived-trend panels below this fold, plus the watchlist form; admins get the raw OHLCV panel:\n\n\n\nStocks page sector composition (guest tier)\n\n\nAnd the flagship quality view — the interactive embedding map: every article in the corpus projected to two dimensions and colored by outlet, with each point linking out to the publisher’s page:\n\n\n\nEmbedding map of the news corpus",
+    "text": "The Solution\n\nThe database\nThe design is implemented on Supabase in three data schemas plus a published API surface:\n\n\n\n\n\n\n\nSchema\nContents\n\n\n\n\nstocks\nexchanges, companies, securities, index_memberships, daily_prices, sec_filings, earnings_events, analyst_consensus, insiders, insider_transactions\n\n\nnews\noutlets, articles (metadata only), article_tickers, sentiment_scores, article_embeddings, embedding_projections\n\n\napp\nroles, users, role_permissions, sessions, watchlist_entries — application plumbing (auth + member watchlists), outside the domain model\n\n\nportal\n~20 SECURITY DEFINER functions — the only surface the browser can call — plus a private portal_cache materialized view for precomputed trends\n\n\n\nForeign keys tie the graph together exactly as the diagram shows: every fact table references securities.ticker; article_tickers joins articles.id to securities.ticker (the TickerMention association class); sentiment_scores references a mention. The member watchlist (app.watchlist_entries) joins each signed-in user to the securities they follow — an application record kept deliberately thin, since the domain itself doesn’t model accounts.\nThe permission layer is table-driven: app.role_permissions maps each role to resource patterns (schema.*, schema.table, schema.table.column) with levels none &lt; derived &lt; read &lt; write, most specific rule wins. Guest sees the public columns, member adds derived trends, admin sees raw values.\nFor grading, a standalone, re-runnable build script (is302_schema.sql) creates an equivalent is302 schema implementing the domain model (the stocks + news tables), indexes on the commonly filtered columns (ticker, dates, article/source links), a reporting view that joins articles → mentions → sentiment → securities → outlets into one per-ticker news summary, and sample data for every table.\n\n\nThe application\nThe portal is a static Quarto site on GitHub Pages. Every chart calls a portal.* RPC; sections that need a higher tier are simply not rendered for lower tiers.\n\n\n\nPage\nWho\nWhat it shows\n\n\n\n\nSign-in\neveryone\nSupabase Auth email+password login, or “continue as guest”\n\n\nPortal home\neveryone\ncards for each section, filtered by what your tier may see; tier badge + sign-in/out\n\n\nStocks\nguest+\nS&P 500 sector composition, SEC filings per month by form type, listings by exchange — plus a live UML schema map built from the permission-aware catalog\n\n\n\nmember\nsector price trend (indexed to 100), earnings beat/miss heat map, analyst rating mix, insider buy/sell direction — all server-derived\n\n\n\nmember\nwatchlist form: add/remove tickers to a personal watchlist, saved to the database\n\n\n\nadmin\nraw OHLCV chart + table for any ticker\n\n\nNews\nguest+\narticle volume by outlet, weekly sentiment trend, top-mentioned tickers, and an interactive UMAP embedding map of the whole corpus (click a point to open the article)\n\n\n\nadmin\narticle detail with per-mention sentiment rationales\n\n\nCombined\nguest+\nsector-level news sentiment; member adds “% of sentiment-labelled mentions followed by an up move over 1/5/20 days”\n\n\nSQL & Map\nguest+\nfull data dictionary + UML schema map for your tier\n\n\n\nadmin\nread-only SQL console (single SELECT, enforced read-only in the function itself)\n\n\n\nQuality view — the embedding map is the flagship view: every article in the corpus as a 2-D point, colored by outlet, clickable to the publisher’s page. Form — the member watchlist (add a ticker with an optional note; the row is written to app.watchlist_entries). Dashboard — the Stocks page is a summary dashboard of composition, filings, listings, and member trend panels; the Combined page is the cross-dataset dashboard.\nThe sign-in view — the only gate in the app. “Continue as guest” hands the browser the anonymous role; a member or admin login mints a Supabase Auth session and upgrades the tier badge:\n\n\n\nSign-in page\n\n\nThe portal hub after landing: each card is a section, and the guest tier only sees the cards its permissions cover — the same card grid grows for members and admins:\n\n\n\nPortal home as a guest\n\n\nThe Stocks dashboard as a guest — S&P 500 sector composition with the tier badge visible (“GUEST / Browsing as guest”). Members get additional derived-trend panels below this fold, plus the watchlist form; admins get the raw OHLCV panel:\n\n\n\nStocks page sector composition (guest tier)\n\n\nAnd the flagship quality view — the interactive embedding map: every article in the corpus projected to two dimensions and colored by outlet, with each point linking out to the publisher’s page:\n\n\n\nEmbedding map of the news corpus",
     "crumbs": [
       "Home",
       "Projects",
@@ -292,69 +293,6 @@
       "Projects",
       "A Permission-Aware Market & News Data Portal"
     ]
-  },
-  {
-    "objectID": "login.html",
-    "href": "login.html",
-    "title": "Data Portal — Sign In",
-    "section": "",
-    "text": "Sign in\nAccess the data platform: stock prices, filings & events, the news corpus, and upcoming datasets. Access is tiered — guests get base permission; signed-in users see what their account allows.\n\n\nSigned in as .\n\n\nGo to the portal Sign out\n\n\n\nEmail \nPassword \n\nSign in\n\n\n\n\n\nor\n\nContinue as guest\n\nGuest access is limited to base (public) data views."
-  },
-  {
-    "objectID": "platform.html",
-    "href": "platform.html",
-    "title": "Data Platform",
-    "section": "",
-    "text": "The data/ section of the monorepo is a small but real warehouse stack."
-  },
-  {
-    "objectID": "platform.html#flow",
-    "href": "platform.html#flow",
-    "title": "Data Platform",
-    "section": "Flow",
-    "text": "Flow\ndata/acquisition/&lt;project&gt;/   ──(downloads / scrapes)──▶  data/DATA/&lt;source&gt;/\n                                                            │  uv run ingest\n                                                            ▼\nSupabase:  raw_&lt;source&gt;.*  →  staging (stg_*, views)  →  intermediate (int_*)\n                                                            │\n                                                            ▼\n                                        marts (fct_* / dim_* tables)"
-  },
-  {
-    "objectID": "platform.html#pieces",
-    "href": "platform.html#pieces",
-    "title": "Data Platform",
-    "section": "Pieces",
-    "text": "Pieces\n\n\n\n\n\n\n\n\nComponent\nPath\nWhat it does\n\n\n\n\nDrop zone\ndata/DATA/\nLocal files per source; contents gitignored\n\n\nAcquisition\ndata/acquisition/\nDownloader/scraper projects (e.g. post-earnings-drift)\n\n\nIngestion\ndata/ingestion/\nLoads files + APIs into raw_*, logs runs to meta.ingestion_runs\n\n\ndbt\ndata/dbt/\nstg_/int_/fct_/dim_ layers; dev/ci/prod targets\n\n\nMigrations\ndata/supabase/migrations/\nVersioned DDL for the warehouse"
-  },
-  {
-    "objectID": "platform.html#conventions",
-    "href": "platform.html#conventions",
-    "title": "Data Platform",
-    "section": "Conventions",
-    "text": "Conventions\n\nStaging models are 1:1 with raw tables — rename + cast only.\nMarts are the analytics layer: fct_ for events, dim_ for entities.\ndev target builds into dev_&lt;user&gt;_* schemas; prod builds into bare staging/intermediate/marts on merge or the nightly GitHub Action.\n\nSource is private — available on request."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Matthew Conger",
-    "section": "",
-    "text": "Statistics major at BYU, graduating April 2027. I collect messy data, structure it, and use it to answer real questions.\nSee my projects Read my articles\nMount Timpanogos — Brian Smith, CC BY-SA 3.0"
-  },
-  {
-    "objectID": "index.html#about-me",
-    "href": "index.html#about-me",
-    "title": "Matthew Conger",
-    "section": "About me",
-    "text": "About me\nI’m a Statistics major (Data Science emphasis) at BYU, graduating April 2027.\nThis past summer I interned at ProdataKey as a data analyst. My main project was a dbt + Snowflake pipeline that classifies dealer accounts by growth trend, with Tableau dashboards on top for the sales team. Before that I spent a year as a research assistant in the Marriott School of Business — mostly logistic regression on survey data about how employees perceive AI. Before that, a year on a seven-person front-end team at the business school writing React and TypeScript.\nThe common thread is that I like the whole process: getting data that wasn’t meant to be analyzed, cleaning it properly, and ending with an answer someone can use. Apps and pipelines are under Projects; the longer write-ups are under Articles. Everything lives in a private monorepo that also runs the Supabase + dbt data platform underneath the ongoing work."
-  },
-  {
-    "objectID": "index.html#what-i-work-with",
-    "href": "index.html#what-i-work-with",
-    "title": "Matthew Conger",
-    "section": "What I work with",
-    "text": "What I work with\n\n\nData engineering\ndbt · Snowflake · Postgres/Supabase · Tableau · GitHub Actions · ingestion pipelines · web scraping\n\n\nAnalysis & modeling\nPython (pandas/polars, scikit-learn) · R (tidyverse, gamlss, Prophet) · regression · time series · functional data analysis\n\n\nCommunication\nQuarto · technical writing · RevealJS slides · Matplotlib/Seaborn · ggplot2\n\n\nTools\nGit/GitHub · Jupyter · Excel/VBA · uv · Streamlit"
-  },
-  {
-    "objectID": "index.html#featured-work",
-    "href": "index.html#featured-work",
-    "title": "Matthew Conger",
-    "section": "Featured work",
-    "text": "Featured work\n\n\n\nPost-Earnings Drift\nDo S&P 500 prices fully adjust on filing day? A technical report applying functional data analysis to SEC filing windows, 2015–2025.\nStatistics Finance R\n\n\n\n\nGC Analysis\nScraping + NLP embeddings over decades of General Conference talks, with its own Quarto site and Streamlit app.\nPython NLP Quarto\n\n\n\n\nData Platform\nA working warehouse on Supabase Postgres — raw file and API ingestion, dbt staging/intermediate/marts, migrations, scheduled runs.\ndbt Supabase"
   },
   {
     "objectID": "resume.html",
@@ -399,16 +337,67 @@
     "text": "Contact\n\nEmail: matthewdavidconger@gmail.com\nPhone: (801) 979-2539\nGitHub: github.com/congerm\nLinkedIn: linkedin.com/in/conger-matthew"
   },
   {
-    "objectID": "projects/cs111-daily-tasks.html",
-    "href": "projects/cs111-daily-tasks.html",
-    "title": "Daily Tasks App",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Matthew Conger",
     "section": "",
-    "text": "An early personal project: menus, task storage in SQLite (Stock_Data.db), import utilities, and an insights view — the first iteration of the “personal data” idea this whole monorepo now runs on.\n\nCode: private — available on request\nPython SQLite",
-    "crumbs": [
-      "Home",
-      "Projects",
-      "Daily Tasks App"
-    ]
+    "text": "Statistics major at BYU, graduating April 2027. I collect messy data, structure it, and use it to answer real questions.\nSee my projects Read my articles\nMount Timpanogos — Brian Smith, CC BY-SA 3.0"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Matthew Conger",
+    "section": "About me",
+    "text": "About me\nI’m a Statistics major (Data Science emphasis) at BYU, graduating April 2027.\nThis past summer I interned at ProdataKey as a data analyst. My main project was a dbt + Snowflake pipeline that classifies dealer accounts by growth trend, with Tableau dashboards on top for the sales team. Before that I spent a year as a research assistant in the Marriott School of Business — mostly logistic regression on survey data about how employees perceive AI. Before that, a year on a seven-person front-end team at the business school writing React and TypeScript.\nThe common thread is that I like the whole process: getting data that wasn’t meant to be analyzed, cleaning it properly, and ending with an answer someone can use. Apps and pipelines are under Projects; the longer write-ups are under Articles. Everything lives in a private monorepo that also runs the Supabase + dbt data platform underneath the ongoing work."
+  },
+  {
+    "objectID": "index.html#what-i-work-with",
+    "href": "index.html#what-i-work-with",
+    "title": "Matthew Conger",
+    "section": "What I work with",
+    "text": "What I work with\n\n\nData engineering\ndbt · Snowflake · Postgres/Supabase · Tableau · GitHub Actions · ingestion pipelines · web scraping\n\n\nAnalysis & modeling\nPython (pandas/polars, scikit-learn) · R (tidyverse, gamlss, Prophet) · regression · time series · functional data analysis\n\n\nCommunication\nQuarto · technical writing · RevealJS slides · Matplotlib/Seaborn · ggplot2\n\n\nTools\nGit/GitHub · Jupyter · Excel/VBA · uv · Streamlit"
+  },
+  {
+    "objectID": "index.html#featured-work",
+    "href": "index.html#featured-work",
+    "title": "Matthew Conger",
+    "section": "Featured work",
+    "text": "Featured work\n\n\n\nPost-Earnings Drift\nDo S&P 500 prices fully adjust on filing day? A technical report applying functional data analysis to SEC filing windows, 2015–2025.\nStatistics Finance R\n\n\n\n\nGC Analysis\nScraping + NLP embeddings over decades of General Conference talks, with its own Quarto site and Streamlit app.\nPython NLP Quarto\n\n\n\n\nData Platform\nA working warehouse on Supabase Postgres — raw file and API ingestion, dbt staging/intermediate/marts, migrations, scheduled runs.\ndbt Supabase"
+  },
+  {
+    "objectID": "platform.html",
+    "href": "platform.html",
+    "title": "Data Platform",
+    "section": "",
+    "text": "The data/ section of the monorepo is a small but real warehouse stack."
+  },
+  {
+    "objectID": "platform.html#flow",
+    "href": "platform.html#flow",
+    "title": "Data Platform",
+    "section": "Flow",
+    "text": "Flow\ndata/acquisition/&lt;project&gt;/   ──(downloads / scrapes)──▶  data/DATA/&lt;source&gt;/\n                                                            │  uv run ingest\n                                                            ▼\nSupabase:  raw_&lt;source&gt;.*  →  staging (stg_*, views)  →  intermediate (int_*)\n                                                            │\n                                                            ▼\n                                        marts (fct_* / dim_* tables)"
+  },
+  {
+    "objectID": "platform.html#pieces",
+    "href": "platform.html#pieces",
+    "title": "Data Platform",
+    "section": "Pieces",
+    "text": "Pieces\n\n\n\n\n\n\n\n\nComponent\nPath\nWhat it does\n\n\n\n\nDrop zone\ndata/DATA/\nLocal files per source; contents gitignored\n\n\nAcquisition\ndata/acquisition/\nDownloader/scraper projects (e.g. post-earnings-drift)\n\n\nIngestion\ndata/ingestion/\nLoads files + APIs into raw_*, logs runs to meta.ingestion_runs\n\n\ndbt\ndata/dbt/\nstg_/int_/fct_/dim_ layers; dev/ci/prod targets\n\n\nMigrations\ndata/supabase/migrations/\nVersioned DDL for the warehouse"
+  },
+  {
+    "objectID": "platform.html#conventions",
+    "href": "platform.html#conventions",
+    "title": "Data Platform",
+    "section": "Conventions",
+    "text": "Conventions\n\nStaging models are 1:1 with raw tables — rename + cast only.\nMarts are the analytics layer: fct_ for events, dim_ for entities.\ndev target builds into dev_&lt;user&gt;_* schemas; prod builds into bare staging/intermediate/marts on merge or the nightly GitHub Action.\n\nSource is private — available on request."
+  },
+  {
+    "objectID": "login.html",
+    "href": "login.html",
+    "title": "Data Portal — Sign In",
+    "section": "",
+    "text": "Sign in\nAccess the data platform: stock prices, filings & events, the news corpus, and upcoming datasets. Access is tiered — guests get the public views; signed-in users see whatever their account allows.\n\n\nSigned in as .\n\n\nGo to the portal Sign out\n\n\n\nEmail \nPassword \n\nSign in\n\n\n\n\n\nor\n\nContinue as guest\n\nGuest access is limited to base (public) data views."
   },
   {
     "objectID": "projects/gc-analysis.html",
@@ -420,18 +409,6 @@
       "Home",
       "Projects",
       "GC Analysis"
-    ]
-  },
-  {
-    "objectID": "projects/is303-excel-grades.html",
-    "href": "projects/is303-excel-grades.html",
-    "title": "Excel Grade Formatter (IS 303)",
-    "section": "",
-    "text": "A one-script utility written with a team for IS 303: reads messy grade-export workbooks and emits reformatted, organized Excel files via openpyxl.\n\nSource: p2_formatting_grades_in_excel.py\nPython openpyxl Group",
-    "crumbs": [
-      "Home",
-      "Projects",
-      "Excel Grade Formatter (IS 303)"
     ]
   },
   {
@@ -447,183 +424,134 @@
     ]
   },
   {
-    "objectID": "projects/utah-housing.html",
-    "href": "projects/utah-housing.html",
-    "title": "Utah Housing Analysis",
+    "objectID": "articles/blog-apply-vs-vectorized.html",
+    "href": "articles/blog-apply-vs-vectorized.html",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
     "section": "",
-    "text": "An end-to-end look at Utah housing data: cleaning, exploration, and modeling in utah_housing_analysis.ipynb, wrapped by app.py for interactive use.\n\nLive site: congerm.github.io/Utah_Housing_Project\nSource: app.py · utah_housing_analysis.ipynb · full repo\nPython EDA uv",
+    "text": "In class I’ve been learning to use Pandas for data cleaning and analysis. One of the first functions we covered was .apply(), which lets you transform every row in a single call.\nIt isn’t always the most efficient option, though. Most of the time it doesn’t matter — but on large datasets it can cut your run time down significantly.\nIn this article I want to cover:\n\nHow does .apply() work?\nWhen should you use it?\nWhat’s the alternative?\n\nUnderstanding where .apply() falls short will save you waiting on your computer — and make you a better data scientist.\n\n\n\n\n.apply() takes another function and runs it on each row or column of a Series or DataFrame.\nIf that sounds like a loop, that’s because it basically is one:\n\n.apply() executes Python code row by row.\n\nThat’s its main shortcoming. Instead of doing the work all at once, it steps through rows one at a time in Python — slower, and it can’t take advantage of optimized array operations. That’s why the difference only really shows up on larger datasets.\n\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"score\": [72, 88, 95, 60, 83]\n})\n\ndef pass_fail(x):\n    return \"Pass\" if x &gt;= 70 else \"Fail\"\n\ndf[\"result\"] = df[\"score\"].apply(pass_fail)\ndf\nThis is a good use of .apply() — it keeps the code intuitive, and at this size you won’t even notice the extra time.\n\n\n\n\n\n.apply() makes the most sense when:\n\nYour logic is complex and hard to vectorize\nYou have conditional transformations\nYou’re in the EDA phase of an analysis\nYour dataset is small enough that speed doesn’t matter\n\n\n\ndef categorize(score):\n    if score &gt;= 90:\n        return \"A\"\n    elif score &gt;= 80:\n        return \"B\"\n    elif score &gt;= 70:\n        return \"C\"\n    else:\n        return \"Below C\"\n\ndf[\"grade\"] = df[\"score\"].apply(categorize)\ndf\nLike the earlier example, it keeps the code easy to read — which is often worth more than the milliseconds it saves.\n\n\n\n\n\nThe biggest factor is size.\n.apply() runs the same operation over and over, where vectorized methods do it all at once. It’s still fast — a few hundred rows won’t matter — but at millions of rows the gap is huge.\nA classic example is computing a mean:\n\\[\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i\n\\]\nWhen the math reduces to a simple formula like this, that’s usually a hint a vectorized option already exists — and doing it in a loop will be painfully slow. So what are the alternatives?\n\n\n\n\nVectorized operations work on entire arrays at once. And it’s not just numbers — boolean comparisons vectorize too.\n\n\ndf[\"result_vectorized\"] = df[\"score\"] &gt;= 70\ndf\nThis adds a column we can compare to the earlier result. It returns True/ False instead of “Pass”/“Fail” — less pretty, but often what you want anyway. The letter-grade column is harder to vectorize (though np.select can handle it), but once you’re used to the style it’s more concise than .apply().\nThe speed comes from running the operation over the whole array in optimized code, instead of calling Python once per row.\nIf you want to go further, the Pandas docs have a dedicated performance guide.\n\n\n\n\n\n\nFigure: Vectorized operations work on entire arrays at once rather than looping through rows individually.\n\n\n\n\nAsk yourself:\n\nIs the logic simple?\nIs there a built-in Pandas method for it?\nWould a boolean mask work instead?\n\nIf you answer yes to any of these, skip .apply().\n\n\n\n\n.apply() is genuinely useful — it just isn’t the right tool for every job.\nMy order of operations:\n\nUse a built-in Pandas method if one exists\nOtherwise vectorize the operation\nUse .apply() for the complex cases that don’t vectorize cleanly\n\nEven if your current data is small, it’s worth building the vectorization habit now — it’ll be there when the data isn’t.",
     "crumbs": [
       "Home",
-      "Projects",
-      "Utah Housing Analysis"
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
     ]
   },
   {
-    "objectID": "articles/blog-data-acquisition.html",
-    "href": "articles/blog-data-acquisition.html",
-    "title": "Data Acquisition For Reporting Analysis",
+    "objectID": "articles/blog-apply-vs-vectorized.html#introduction",
+    "href": "articles/blog-apply-vs-vectorized.html#introduction",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
     "section": "",
-    "text": "This data comes from two main sources. I used Yahoo Finance’s API system to get historic data for all companies currently traded on the NASDAQ stock exchange. The other key element of this dataset is the dates that these companies filed their annual and quarterly reports, to get this I used the SEC EDGAR API system as well as a smaller API to convert ticker symbol (unique stock identifiers) into CIKs (a numeric unique identifier) so that I could request data from the SEC system.\nI then combined and summarized these two sources into one large dataset which I will use to answer my question.",
+    "text": "In class I’ve been learning to use Pandas for data cleaning and analysis. One of the first functions we covered was .apply(), which lets you transform every row in a single call.\nIt isn’t always the most efficient option, though. Most of the time it doesn’t matter — but on large datasets it can cut your run time down significantly.\nIn this article I want to cover:\n\nHow does .apply() work?\nWhen should you use it?\nWhat’s the alternative?\n\nUnderstanding where .apply() falls short will save you waiting on your computer — and make you a better data scientist.",
     "crumbs": [
       "Home",
       "Articles",
-      "Data Acquisition For Reporting Analysis"
+      "Apply() vs. Vectorized Operations in Pandas"
     ]
   },
   {
-    "objectID": "articles/blog-data-acquisition.html#introduction",
-    "href": "articles/blog-data-acquisition.html#introduction",
-    "title": "Data Acquisition For Reporting Analysis",
+    "objectID": "articles/blog-apply-vs-vectorized.html#how-does-.apply-work",
+    "href": "articles/blog-apply-vs-vectorized.html#how-does-.apply-work",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
     "section": "",
-    "text": "This data comes from two main sources. I used Yahoo Finance’s API system to get historic data for all companies currently traded on the NASDAQ stock exchange. The other key element of this dataset is the dates that these companies filed their annual and quarterly reports, to get this I used the SEC EDGAR API system as well as a smaller API to convert ticker symbol (unique stock identifiers) into CIKs (a numeric unique identifier) so that I could request data from the SEC system.\nI then combined and summarized these two sources into one large dataset which I will use to answer my question.",
+    "text": ".apply() takes another function and runs it on each row or column of a Series or DataFrame.\nIf that sounds like a loop, that’s because it basically is one:\n\n.apply() executes Python code row by row.\n\nThat’s its main shortcoming. Instead of doing the work all at once, it steps through rows one at a time in Python — slower, and it can’t take advantage of optimized array operations. That’s why the difference only really shows up on larger datasets.\n\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"score\": [72, 88, 95, 60, 83]\n})\n\ndef pass_fail(x):\n    return \"Pass\" if x &gt;= 70 else \"Fail\"\n\ndf[\"result\"] = df[\"score\"].apply(pass_fail)\ndf\nThis is a good use of .apply() — it keeps the code intuitive, and at this size you won’t even notice the extra time.",
     "crumbs": [
       "Home",
       "Articles",
-      "Data Acquisition For Reporting Analysis"
+      "Apply() vs. Vectorized Operations in Pandas"
     ]
   },
   {
-    "objectID": "articles/blog-data-acquisition.html#motivating-question",
-    "href": "articles/blog-data-acquisition.html#motivating-question",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Motivating Question",
-    "text": "Motivating Question\n\nDo stock prices fully adjust on the day of an earnings announcement, or is there post-earnings drift?\n\nWhen companies announce their earnings, this has a direct effect on the stock price. For a long time it was accepted that this had an effect over the course of a few weeks after the report was published, this is what the post-earnings drift refers to. In more recent times due to the speed that the internet allows these reports to circulate, there are opinions that this adjustment is now absorbed into the stock price much more quickly (in this case synonymous with efficiently) some even believe that the price adjustment happens within the first day.\nMy aim is to compare the time of adjustment between pre 2010 markets and 2010-2025 markets to find if there is a statistically significant difference between the two.",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#data-sources",
-    "href": "articles/blog-data-acquisition.html#data-sources",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Data Sources",
-    "text": "Data Sources\nThis project uses two primary data sources:\n\nSEC EDGAR API – used to obtain filing dates\n\nYahoo Finance API – used to obtain historical stock price data\n\nBoth data sources are widely used in financial research and are publicly accessible.\nI also made sure to follow the guidelines given in the API documentation for each to make sure everything was as it should be. Also the fact that they have APIs in place is evidence that they want this data to be accessible.\n\nSEC EDGAR API\nThe U.S. Securities and Exchange Commission has an API available to access the data from their EDGAR system I used it to get:\n\nfiling types (10-K, 10-Q, etc.)\nfiling dates\n\nSEC EDGAR API Documentation\n\n\nYahoo Finance\nYahoo Finance is where I got my historic data. It is a bit different since instead of using the normal requests package, Yahoo Finance has their own Python package to request data.\nyfinance GitHub Repository\n\n\n\nStoring the data\nFor the historic stock market data, I saved each company’s data as its own CSV where the name was ticker.csv so I could look through the directory and get any companies information.\nFor the filing dates, I saved the data in a JSON file with each company ticker as an object with two objects inside it with the two types of documents filed and a list of the dates those were filed.\n\n\n\nCombine the Datasets\nTo combine the data I loaded the JSON file with the filing dates then looped through each ticker, and for each one, I retrieved the associated csv file containing the data for that company. Then for each company I went through each filing date.\nFor each filing date I found 5 values: -The percent change in stock price on that day -The percent change in stock price on the next day -The average percent change in stock price from 2 to 4 days after -The average percent change in stock price from 5 to 10 days after -The average percent change in stock price from 11 to 30 days after\nEach one is a column along with the company ticker and the filing date.",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#overview-of-the-final-dataset",
-    "href": "articles/blog-data-acquisition.html#overview-of-the-final-dataset",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Overview of the Final Dataset",
-    "text": "Overview of the Final Dataset\n\nDataset Size\n\nRows: 186,386\nColumns: 7",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#data-dictionary",
-    "href": "articles/blog-data-acquisition.html#data-dictionary",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Data Dictionary",
-    "text": "Data Dictionary\nBelow is a simplified description of combined data.\n\n\n\n\n\n\n\nFeature\nDescription\n\n\n\n\nticker\nStock ticker symbol\n\n\nfiling_date\nDate the filing was submitted to the SEC\n\n\nclose_pct_day0\nThe percent change in stock price on the day of filing\n\n\nclose_pct_day1\nThe percent change in stock price on the day after filing\n\n\nmean_close_pct_days2_4\nThe average percent change in stock price from 2 to 4 days after filing\n\n\nmean_close_pct_days5_10\nThe average percent change in stock price from 5 to 10 days after filing\n\n\nmean_close_pct_days11_30\nThe average percent change in stock price from 11 to 30 days after filing",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#data-cleaning-and-transformations",
-    "href": "articles/blog-data-acquisition.html#data-cleaning-and-transformations",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Data Cleaning and Transformations",
-    "text": "Data Cleaning and Transformations\nTo make the data easy to use I did the following:\n-convert the JSON files to CSVs -Made sure all dates were the same format -Filtered filing types, only including quarterly and annual reports",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#data-quality-considerations",
-    "href": "articles/blog-data-acquisition.html#data-quality-considerations",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Data Quality Considerations",
-    "text": "Data Quality Considerations\n\nMissing Data\n\ncompanies may have incomplete historical price data\nnot all companies started at the same time so some have data going much farther back\n\n\n\nCoverage\nThe dataset only has companies who are traded on the NASDAQ, have historic data available, and file with the SEC.",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#reproducibility-and-code",
-    "href": "articles/blog-data-acquisition.html#reproducibility-and-code",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Reproducibility and Code",
-    "text": "Reproducibility and Code\nAll code used to get the data is available here:\nGitHub Repository – Project Code\nThe repository includes:\n\nAPI data collection scripts\ncleaning and transformation steps\ndataset generation code\n\nIf you’re interested in building similar datasets can use this code as a starting point.",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#further-resources",
-    "href": "articles/blog-data-acquisition.html#further-resources",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Further Resources",
-    "text": "Further Resources\nIf you want to explore these data sources further, the following resources are helpful:\n\nSEC EDGAR Company Filings\nSEC API Documentation\nyfinance Python Library\n\nThese tools make it possible to build powerful financial datasets with relatively little infrastructure.",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/blog-data-acquisition.html#conclusion",
-    "href": "articles/blog-data-acquisition.html#conclusion",
-    "title": "Data Acquisition For Reporting Analysis",
-    "section": "Conclusion",
-    "text": "Conclusion\nThis project shows how accessible data is and how we can aggregate many files to create a unique dataset and gain greater insight into new topics.",
-    "crumbs": [
-      "Home",
-      "Articles",
-      "Data Acquisition For Reporting Analysis"
-    ]
-  },
-  {
-    "objectID": "articles/pead-report.html",
-    "href": "articles/pead-report.html",
-    "title": "Post-Earnings Announcement Drift in S&P 500 Companies, 2015–2025",
+    "objectID": "articles/blog-apply-vs-vectorized.html#when-to-use-.apply",
+    "href": "articles/blog-apply-vs-vectorized.html#when-to-use-.apply",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
     "section": "",
-    "text": "Do stock prices fully adjust on the day of an earnings announcement, or does a measurable post-announcement window remain? This report examines the behavior of stock-return variance in the days surrounding SEC quarterly and annual filings for S&P 500 companies from 2015 to 2025, applying the cumulative sum of squares methodology of Inclan & Tiao (1994) within a functional data framework.\nWritten as the final project for BYU’s advanced technical-writing course — a professionally formatted analytical report with a letter of transmittal, executive summary, figures, and an MLA 9 bibliography.\n\n\n\nRead it: Full report (PDF)\nAnalysis code is private — available on request. pead_analysis.R reproduces every figure.\nStatistics Finance R Technical Writing\n\n\n\n\nThe supporting pipeline: filing dates and prices come from the Post-Earnings Drift data acquisition project; the functional-data analysis is written up separately in FDA — Filings & Intraday Returns.\nData Acquisition SEC EDGAR",
+    "text": ".apply() makes the most sense when:\n\nYour logic is complex and hard to vectorize\nYou have conditional transformations\nYou’re in the EDA phase of an analysis\nYour dataset is small enough that speed doesn’t matter\n\n\n\ndef categorize(score):\n    if score &gt;= 90:\n        return \"A\"\n    elif score &gt;= 80:\n        return \"B\"\n    elif score &gt;= 70:\n        return \"C\"\n    else:\n        return \"Below C\"\n\ndf[\"grade\"] = df[\"score\"].apply(categorize)\ndf\nLike the earlier example, it keeps the code easy to read — which is often worth more than the milliseconds it saves.",
     "crumbs": [
       "Home",
       "Articles",
-      "Post-Earnings Announcement Drift in S&P 500 Companies, 2015–2025"
+      "Apply() vs. Vectorized Operations in Pandas"
     ]
   },
   {
-    "objectID": "articles/stat330-housing.html",
-    "href": "articles/stat330-housing.html",
-    "title": "Housing Regression (STAT 330)",
+    "objectID": "articles/blog-apply-vs-vectorized.html#when-.apply-is-the-wrong-choice",
+    "href": "articles/blog-apply-vs-vectorized.html#when-.apply-is-the-wrong-choice",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
     "section": "",
-    "text": "Full regression workflow: EDA, model reduction (model_reduction.R), assumption checking, and a rendered Quarto report (Stat_330_Final_Project.qmd).\n\nSource: Stat_330_Final_Project.qmd · model_reduction.R\nR Regression Quarto",
+    "text": "The biggest factor is size.\n.apply() runs the same operation over and over, where vectorized methods do it all at once. It’s still fast — a few hundred rows won’t matter — but at millions of rows the gap is huge.\nA classic example is computing a mean:\n\\[\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i\n\\]\nWhen the math reduces to a simple formula like this, that’s usually a hint a vectorized option already exists — and doing it in a loop will be painfully slow. So what are the alternatives?",
     "crumbs": [
       "Home",
       "Articles",
-      "Housing Regression (STAT 330)"
+      "Apply() vs. Vectorized Operations in Pandas"
     ]
   },
   {
-    "objectID": "articles/stat469-education.html",
-    "href": "articles/stat469-education.html",
-    "title": "Education Data Article",
+    "objectID": "articles/blog-apply-vs-vectorized.html#vectorization",
+    "href": "articles/blog-apply-vs-vectorized.html#vectorization",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
     "section": "",
-    "text": "A written statistical investigation piece: data exploration, modeling, and a polished PDF article (Education-Article.pdf).\n\nArticle: Education-Article.pdf\nSource: Education Article.qmd\nR Quarto Report",
+    "text": "Vectorized operations work on entire arrays at once. And it’s not just numbers — boolean comparisons vectorize too.\n\n\ndf[\"result_vectorized\"] = df[\"score\"] &gt;= 70\ndf\nThis adds a column we can compare to the earlier result. It returns True/ False instead of “Pass”/“Fail” — less pretty, but often what you want anyway. The letter-grade column is harder to vectorize (though np.select can handle it), but once you’re used to the style it’s more concise than .apply().\nThe speed comes from running the operation over the whole array in optimized code, instead of calling Python once per row.\nIf you want to go further, the Pandas docs have a dedicated performance guide.",
     "crumbs": [
       "Home",
       "Articles",
-      "Education Data Article"
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#visualizing-the-difference",
+    "href": "articles/blog-apply-vs-vectorized.html#visualizing-the-difference",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "Figure: Vectorized operations work on entire arrays at once rather than looping through rows individually.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#a-quick-check-before-reaching-for-.apply",
+    "href": "articles/blog-apply-vs-vectorized.html#a-quick-check-before-reaching-for-.apply",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "Ask yourself:\n\nIs the logic simple?\nIs there a built-in Pandas method for it?\nWould a boolean mask work instead?\n\nIf you answer yes to any of these, skip .apply().",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#conclusion",
+    "href": "articles/blog-apply-vs-vectorized.html#conclusion",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": ".apply() is genuinely useful — it just isn’t the right tool for every job.\nMy order of operations:\n\nUse a built-in Pandas method if one exists\nOtherwise vectorize the operation\nUse .apply() for the complex cases that don’t vectorize cleanly\n\nEven if your current data is small, it’s worth building the vectorization habit now — it’ll be there when the data isn’t.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/index.html",
+    "href": "articles/index.html",
+    "title": "Articles",
+    "section": "",
+    "text": "Report-style work: technical reports, statistical write-ups, and blog posts. Interactive apps and pipelines live under Projects.\n\n\n\n\n\n\n\n\n\n\n\n\n\nApply() vs. Vectorized Operations in Pandas\n\n\nPandas .apply() vs vectorized operations — when row-wise apply is fine and when vectorization wins on speed.\n\n\n\n\n\n\n\n\n\nData Acquisition for the Earnings-Drift Analysis\n\n\nBuilding the SEC filings + price dataset behind the post-earnings drift study — yfinance, EDGAR, and CIK resolution.\n\n\n\n\n\n\n\n\n\nPost-Earnings Announcement Drift in S&P 500 Companies, 2015–2025\n\n\nTechnical research report: does return variance stay elevated after SEC filings? CUSUM variance-change detection inside a functional data framework.\n\n\n\n\n\n\n\n\n\nVistaLux 2025 Growth Projections\n\n\nSTAT 469 time-series project — forecasting quarterly company growth with Prophet and dynamic regression (ARIMA errors) on macro predictors.\n\n\n\n\n\n\n\n\n\nHow Income Relates to Restaurant Spending\n\n\nSTAT 469 consulting-style report — GAMLSS with splines on Food Demand Survey data: eating-out spending rises quickly then levels off, and gets less predictable at high…\n\n\n\n\n\n\n\n\n\nFunctional Data Analysis — Filings & Intraday Returns\n\n\nSTAT 495R final project applying FDA (FPCA, functional regression) to intraday price curves around SEC filings.\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Home",
+      "Articles"
+    ]
+  },
+  {
+    "objectID": "articles/stat469-company-growth.html",
+    "href": "articles/stat469-company-growth.html",
+    "title": "VistaLux 2025 Growth Projections",
+    "section": "",
+    "text": "A forecasting study presented as RevealJS slides: quarterly growth for the fictional company VistaLux is modeled from macroeconomic predictors (income, production, savings, unemployment) using Facebook Prophet and a dynamic regression with ARIMA errors, then projected through 2025.\n\nSlides: Company-Growth-slides.pdf\nSource: Company Growth.qmd · _compute.R\nR Prophet Time Series RevealJS",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "VistaLux 2025 Growth Projections"
     ]
   },
   {

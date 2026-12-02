@@ -2,114 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://congerm.github.io/portal/stocks.html</loc>
-    <lastmod>2026-11-30T23:35:32.146Z</lastmod>
+    <lastmod>2026-11-16T23:44:56.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/portal/news.html</loc>
-    <lastmod>2026-11-30T23:35:32.143Z</lastmod>
+    <lastmod>2026-11-16T22:12:38.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/portal/combined.html</loc>
-    <lastmod>2026-11-30T23:35:32.148Z</lastmod>
+    <lastmod>2026-11-16T22:12:41.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/articles/stat469-food-cost.html</loc>
-    <lastmod>2026-11-30T23:35:31.196Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/articles/stat469-company-growth.html</loc>
-    <lastmod>2026-11-30T23:35:31.207Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/articles/stat250-clt.html</loc>
-    <lastmod>2026-11-30T23:35:31.231Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/articles/index.html</loc>
-    <lastmod>2026-11-30T23:35:31.204Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/articles/blog-apply-vs-vectorized.html</loc>
-    <lastmod>2026-11-30T23:35:31.202Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/stat286-pokemon.html</loc>
-    <lastmod>2026-11-30T23:35:32.263Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/is303-hair-salon.html</loc>
-    <lastmod>2026-11-30T23:35:32.230Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/index.html</loc>
-    <lastmod>2026-11-30T23:35:32.268Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/data-portal.html</loc>
-    <lastmod>2026-11-30T23:35:32.260Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/login.html</loc>
-    <lastmod>2026-11-30T23:35:32.065Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/platform.html</loc>
-    <lastmod>2026-11-30T23:35:32.102Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/index.html</loc>
-    <lastmod>2026-11-30T23:35:32.028Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/resume.html</loc>
-    <lastmod>2026-11-30T23:35:32.313Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/cs111-daily-tasks.html</loc>
-    <lastmod>2026-11-30T23:35:32.263Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/gc-analysis.html</loc>
-    <lastmod>2026-11-30T23:35:32.263Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/is303-excel-grades.html</loc>
-    <lastmod>2026-11-30T23:35:32.210Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/post-earnings-drift.html</loc>
-    <lastmod>2026-11-30T23:35:32.263Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/projects/utah-housing.html</loc>
-    <lastmod>2026-11-30T23:35:32.260Z</lastmod>
-  </url>
-  <url>
-    <loc>https://congerm.github.io/articles/blog-data-acquisition.html</loc>
-    <lastmod>2026-11-30T23:35:31.196Z</lastmod>
+    <lastmod>2026-11-12T05:08:07.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/articles/pead-report.html</loc>
-    <lastmod>2026-11-30T23:35:31.196Z</lastmod>
+    <lastmod>2026-11-12T05:08:07.000Z</lastmod>
   </url>
   <url>
-    <loc>https://congerm.github.io/articles/stat330-housing.html</loc>
-    <lastmod>2026-11-30T23:35:31.237Z</lastmod>
+    <loc>https://congerm.github.io/articles/blog-data-acquisition.html</loc>
+    <lastmod>2026-12-02T18:11:49.000Z</lastmod>
   </url>
   <url>
-    <loc>https://congerm.github.io/articles/stat469-education.html</loc>
-    <lastmod>2026-11-30T23:35:31.236Z</lastmod>
+    <loc>https://congerm.github.io/projects/utah-housing.html</loc>
+    <lastmod>2026-12-02T18:12:04.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/projects/index.html</loc>
+    <lastmod>2026-12-02T18:11:59.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/projects/data-portal.html</loc>
+    <lastmod>2026-12-02T18:11:59.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/resume.html</loc>
+    <lastmod>2026-11-12T04:26:56.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/index.html</loc>
+    <lastmod>2026-11-12T05:08:16.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/platform.html</loc>
+    <lastmod>2026-11-12T05:08:07.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/login.html</loc>
+    <lastmod>2026-12-02T18:12:05.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/projects/gc-analysis.html</loc>
+    <lastmod>2026-11-12T05:08:07.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/projects/post-earnings-drift.html</loc>
+    <lastmod>2026-11-12T04:13:07.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/articles/blog-apply-vs-vectorized.html</loc>
+    <lastmod>2026-12-02T18:11:39.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/articles/index.html</loc>
+    <lastmod>2026-11-12T04:12:37.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://congerm.github.io/articles/stat469-company-growth.html</loc>
+    <lastmod>2026-11-12T05:08:07.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/articles/stat495r-fda.html</loc>
-    <lastmod>2026-11-30T23:35:31.231Z</lastmod>
+    <lastmod>2026-11-12T05:08:07.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/portal/index.html</loc>
-    <lastmod>2026-11-30T23:35:32.140Z</lastmod>
+    <lastmod>2026-11-16T23:18:13.000Z</lastmod>
   </url>
   <url>
     <loc>https://congerm.github.io/portal/sql.html</loc>
-    <lastmod>2026-11-30T23:35:32.141Z</lastmod>
+    <lastmod>2026-11-16T22:44:09.000Z</lastmod>
   </url>
 </urlset>

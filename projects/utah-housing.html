@@ -153,22 +153,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Post-Earnings Drift</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../projects/stat286-pokemon.html">
- <span class="dropdown-text">Pokemon Battle Sim</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/cs111-daily-tasks.html">
- <span class="dropdown-text">Daily Tasks App</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/is303-hair-salon.html">
- <span class="dropdown-text">Hair Salon Manager</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/is303-excel-grades.html">
- <span class="dropdown-text">Excel Grade Formatter</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../projects/data-portal.html">
  <span class="dropdown-text">Data Portal</span></a>
   </li>  
@@ -193,18 +177,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Functional Data Analysis</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../articles/stat330-housing.html">
- <span class="dropdown-text">Housing Regression</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../articles/stat250-clt.html">
- <span class="dropdown-text">CLT Group Project</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../articles/stat469-education.html">
- <span class="dropdown-text">Education Article</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../articles/stat469-company-growth.html">
  <span class="dropdown-text">VistaLux Growth Projections</span></a>
   </li>  
@@ -215,7 +187,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../articles/blog-apply-vs-vectorized.html">
- <span class="dropdown-text">Blog: apply() vs Vectorized Ops</span></a>
+ <span class="dropdown-text">Blog: apply() vs Vectorization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../articles/blog-data-acquisition.html">
@@ -281,12 +253,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../projects/cs111-daily-tasks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Daily Tasks App</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../projects/data-portal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">A Permission-Aware Market &amp; News Data Portal</span></a>
   </div>
@@ -299,26 +265,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../projects/is303-excel-grades.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Excel Grade Formatter (IS 303)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../projects/is303-hair-salon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Hair Salon Manager (IS 303)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../projects/post-earnings-drift.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Post-Earnings Drift Data Acquisition</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../projects/stat286-pokemon.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pokemon Battle Simulator</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -364,7 +312,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>An end-to-end look at Utah housing data: cleaning, exploration, and modeling in <code>utah_housing_analysis.ipynb</code>, wrapped by <code>app.py</code> for interactive use.</p>
+<p>An end-to-end look at Utah housing data: cleaning, exploration, and modeling in <code>utah_housing_analysis.ipynb</code>, plus a small app (<code>app.py</code>) for interactive exploration.</p>
 <div class="project-card">
 <p><strong>Live site</strong>: <a href="https://congerm.github.io/Utah_Housing_Project/" class="btn btn-primary">congerm.github.io/Utah_Housing_Project</a></p>
 <p><strong>Source</strong>: <a href="../assets/code/utah-housing/app.py">app.py</a> · <a href="../assets/code/utah-housing/utah_housing_analysis.ipynb">utah_housing_analysis.ipynb</a> · <a href="https://github.com/Congerm/Utah_Housing_Project">full repo</a></p>
@@ -833,15 +781,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>An end-to-end look at Utah housing data: cleaning, exploration, and modeling</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>in <span class="in">`utah_housing_analysis.ipynb`</span>, wrapped by <span class="in">`app.py`</span> for interactive use.</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>::: {.project-card}</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>**Live site**: <span class="co">[</span><span class="ot">congerm.github.io/Utah_Housing_Project</span><span class="co">](https://congerm.github.io/Utah_Housing_Project/)</span>{.btn .btn-primary}</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>**Source**: <span class="co">[</span><span class="ot">app.py</span><span class="co">](../assets/code/utah-housing/app.py)</span> · <span class="co">[</span><span class="ot">utah_housing_analysis.ipynb</span><span class="co">](../assets/code/utah-housing/utah_housing_analysis.ipynb)</span> · <span class="co">[</span><span class="ot">full repo</span><span class="co">](https://github.com/Congerm/Utah_Housing_Project)</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tag"</span><span class="dt">&gt;</span>Python<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span> <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tag"</span><span class="dt">&gt;</span>EDA<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span> <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tag"</span><span class="dt">&gt;</span>uv<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>in <span class="in">`utah_housing_analysis.ipynb`</span>, plus a small app (<span class="in">`app.py`</span>) for interactive</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>exploration.</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>::: {.project-card}</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>**Live site**: <span class="co">[</span><span class="ot">congerm.github.io/Utah_Housing_Project</span><span class="co">](https://congerm.github.io/Utah_Housing_Project/)</span>{.btn .btn-primary}</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>**Source**: <span class="co">[</span><span class="ot">app.py</span><span class="co">](../assets/code/utah-housing/app.py)</span> · <span class="co">[</span><span class="ot">utah_housing_analysis.ipynb</span><span class="co">](../assets/code/utah-housing/utah_housing_analysis.ipynb)</span> · <span class="co">[</span><span class="ot">full repo</span><span class="co">](https://github.com/Congerm/Utah_Housing_Project)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tag"</span><span class="dt">&gt;</span>Python<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span> <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tag"</span><span class="dt">&gt;</span>EDA<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span> <span class="dt">&lt;</span><span class="kw">span</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tag"</span><span class="dt">&gt;</span>uv<span class="dt">&lt;/</span><span class="kw">span</span><span class="dt">&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

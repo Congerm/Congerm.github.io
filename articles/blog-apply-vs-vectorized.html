@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-02-27">
 <meta name="description" content="Pandas .apply() vs vectorized operations — when row-wise apply is fine and when vectorization wins on speed.">
 
-<title>Apply Function VS Vectorized Operations – Matthew Conger</title>
+<title>Apply() vs.&nbsp;Vectorized Operations in Pandas – Matthew Conger</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -184,22 +184,6 @@ window.Quarto = {
  <span class="dropdown-text">Post-Earnings Drift</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../projects/stat286-pokemon.html">
- <span class="dropdown-text">Pokemon Battle Sim</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/cs111-daily-tasks.html">
- <span class="dropdown-text">Daily Tasks App</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/is303-hair-salon.html">
- <span class="dropdown-text">Hair Salon Manager</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../projects/is303-excel-grades.html">
- <span class="dropdown-text">Excel Grade Formatter</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../projects/data-portal.html">
  <span class="dropdown-text">Data Portal</span></a>
   </li>  
@@ -224,18 +208,6 @@ window.Quarto = {
  <span class="dropdown-text">Functional Data Analysis</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../articles/stat330-housing.html">
- <span class="dropdown-text">Housing Regression</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../articles/stat250-clt.html">
- <span class="dropdown-text">CLT Group Project</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../articles/stat469-education.html">
- <span class="dropdown-text">Education Article</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../articles/stat469-company-growth.html">
  <span class="dropdown-text">VistaLux Growth Projections</span></a>
   </li>  
@@ -246,7 +218,7 @@ window.Quarto = {
         <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../articles/blog-apply-vs-vectorized.html">
- <span class="dropdown-text">Blog: apply() vs Vectorized Ops</span></a>
+ <span class="dropdown-text">Blog: apply() vs Vectorization</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../articles/blog-data-acquisition.html">
@@ -289,7 +261,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../articles/index.html">Articles</a></li><li class="breadcrumb-item"><a href="../articles/blog-apply-vs-vectorized.html">Apply Function VS Vectorized Operations</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../articles/index.html">Articles</a></li><li class="breadcrumb-item"><a href="../articles/blog-apply-vs-vectorized.html">Apply() vs.&nbsp;Vectorized Operations in Pandas</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -313,13 +285,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../articles/blog-apply-vs-vectorized.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Apply Function VS Vectorized Operations</span></a>
+ <span class="menu-text">Apply() vs.&nbsp;Vectorized Operations in Pandas</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../articles/blog-data-acquisition.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data Acquisition For Reporting Analysis</span></a>
+ <span class="menu-text">Data Acquisition for the Earnings-Drift Analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -330,26 +302,8 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../articles/stat250-clt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Central Limit Theorem Group Project</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../articles/stat330-housing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Housing Regression (STAT 330)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../articles/stat469-company-growth.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">VistaLux 2025 Growth Projections</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../articles/stat469-education.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Education Data Article</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -376,24 +330,24 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#when-should-we-be-using-the-.apply-function-in-pandas" id="toc-when-should-we-be-using-the-.apply-function-in-pandas" class="nav-link active" data-scroll-target="#when-should-we-be-using-the-.apply-function-in-pandas">When should we be using the <code>.apply()</code> function in Pandas</a>
+  <li><a href="#when-should-you-reach-for-.apply-in-pandas" id="toc-when-should-you-reach-for-.apply-in-pandas" class="nav-link active" data-scroll-target="#when-should-you-reach-for-.apply-in-pandas">When should you reach for <code>.apply()</code> in Pandas?</a>
   <ul class="collapse">
   <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#how-does-.apply-work" id="toc-how-does-.apply-work" class="nav-link" data-scroll-target="#how-does-.apply-work">How does <code>.apply()</code> Work?</a>
+  <li><a href="#how-does-.apply-work" id="toc-how-does-.apply-work" class="nav-link" data-scroll-target="#how-does-.apply-work">How does <code>.apply()</code> work?</a>
   <ul class="collapse">
-  <li><a href="#example-basic-use-for-.apply" id="toc-example-basic-use-for-.apply" class="nav-link" data-scroll-target="#example-basic-use-for-.apply">Example: Basic use for <code>.apply()</code></a></li>
+  <li><a href="#example-basic-use-of-.apply" id="toc-example-basic-use-of-.apply" class="nav-link" data-scroll-target="#example-basic-use-of-.apply">Example: basic use of <code>.apply()</code></a></li>
   </ul></li>
   <li><a href="#when-to-use-.apply" id="toc-when-to-use-.apply" class="nav-link" data-scroll-target="#when-to-use-.apply">When to use <code>.apply()</code></a>
   <ul class="collapse">
-  <li><a href="#example-multi-level-grading-logic" id="toc-example-multi-level-grading-logic" class="nav-link" data-scroll-target="#example-multi-level-grading-logic">Example: Multi-Level Grading Logic</a></li>
+  <li><a href="#example-multi-level-grading-logic" id="toc-example-multi-level-grading-logic" class="nav-link" data-scroll-target="#example-multi-level-grading-logic">Example: multi-level grading logic</a></li>
   </ul></li>
-  <li><a href="#when-.apply-could-be-the-wrong-choice" id="toc-when-.apply-could-be-the-wrong-choice" class="nav-link" data-scroll-target="#when-.apply-could-be-the-wrong-choice">When <code>.apply()</code> could be the wrong choice</a></li>
+  <li><a href="#when-.apply-is-the-wrong-choice" id="toc-when-.apply-is-the-wrong-choice" class="nav-link" data-scroll-target="#when-.apply-is-the-wrong-choice">When <code>.apply()</code> is the wrong choice</a></li>
   <li><a href="#vectorization" id="toc-vectorization" class="nav-link" data-scroll-target="#vectorization">Vectorization</a>
   <ul class="collapse">
-  <li><a href="#example-.apply-returning-a-boolean-value" id="toc-example-.apply-returning-a-boolean-value" class="nav-link" data-scroll-target="#example-.apply-returning-a-boolean-value">Example: <code>.apply()</code> returning a boolean value</a></li>
+  <li><a href="#example-the-boolean-version" id="toc-example-the-boolean-version" class="nav-link" data-scroll-target="#example-the-boolean-version">Example: the boolean version</a></li>
   </ul></li>
-  <li><a href="#visualizing-the-difference" id="toc-visualizing-the-difference" class="nav-link" data-scroll-target="#visualizing-the-difference">Visualizing the Difference</a></li>
-  <li><a href="#just-to-reiterate" id="toc-just-to-reiterate" class="nav-link" data-scroll-target="#just-to-reiterate">Just to Reiterate</a></li>
+  <li><a href="#visualizing-the-difference" id="toc-visualizing-the-difference" class="nav-link" data-scroll-target="#visualizing-the-difference">Visualizing the difference</a></li>
+  <li><a href="#a-quick-check-before-reaching-for-.apply" id="toc-a-quick-check-before-reaching-for-.apply" class="nav-link" data-scroll-target="#a-quick-check-before-reaching-for-.apply">A quick check before reaching for <code>.apply()</code></a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul></li>
   </ul>
@@ -402,9 +356,9 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../articles/index.html">Articles</a></li><li class="breadcrumb-item"><a href="../articles/blog-apply-vs-vectorized.html">Apply Function VS Vectorized Operations</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../articles/index.html">Articles</a></li><li class="breadcrumb-item"><a href="../articles/blog-apply-vs-vectorized.html">Apply() vs.&nbsp;Vectorized Operations in Pandas</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Apply Function VS Vectorized Operations</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Apply() vs.&nbsp;Vectorized Operations in Pandas</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
 
 <div>
@@ -438,31 +392,31 @@ window.Quarto = {
 </header>
 
 
-<section id="when-should-we-be-using-the-.apply-function-in-pandas" class="level1">
-<h1>When should we be using the <code>.apply()</code> function in Pandas</h1>
+<section id="when-should-you-reach-for-.apply-in-pandas" class="level1">
+<h1>When should you reach for <code>.apply()</code> in Pandas?</h1>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>In Class I have been learning about how to utilize <strong>Pandas</strong> in my data cleaning and analysis. One of the earliest functions we learned is the <code>.apply()</code> function. This is a super useful function that we can use to make changes to all of our rows in one call.</p>
-<p>The downside is, it isn’t always the most efficient. This often wont make a huge difference but if we are working with large data sets, it can cut your run time down by a lot.</p>
-<p>In this article, I hope to explain:</p>
+<p>In class I’ve been learning to use Pandas for data cleaning and analysis. One of the first functions we covered was <code>.apply()</code>, which lets you transform every row in a single call.</p>
+<p>It isn’t always the most efficient option, though. Most of the time it doesn’t matter — but on large datasets it can cut your run time down significantly.</p>
+<p>In this article I want to cover:</p>
 <ul>
 <li>How does <code>.apply()</code> work?</li>
-<li>When should we use it?</li>
-<li>What is the alternative?</li>
+<li>When should you use it?</li>
+<li>What’s the alternative?</li>
 </ul>
-<p>Having an <em>understanding</em> of <code>apply()</code> and its shortcomings will help you spend less time waiting on your computer and make you a better Data Scientist</p>
+<p>Understanding where <code>.apply()</code> falls short will save you waiting on your computer — and make you a better data scientist.</p>
 <hr>
 </section>
 <section id="how-does-.apply-work" class="level2">
-<h2 class="anchored" data-anchor-id="how-does-.apply-work">How does <code>.apply()</code> Work?</h2>
-<p>The <code>.apply()</code> function takes another function and applies it to each row or column in a Series or DataFrame.</p>
-<p>If it sounds like a loop, that’s because it kind of is one.</p>
+<h2 class="anchored" data-anchor-id="how-does-.apply-work">How does <code>.apply()</code> work?</h2>
+<p><code>.apply()</code> takes another function and runs it on each row or column of a Series or DataFrame.</p>
+<p>If that sounds like a loop, that’s because it basically is one:</p>
 <blockquote class="blockquote">
-<p><code>.apply()</code> executes Python code <strong>row-by-row</strong>.</p>
+<p><code>.apply()</code> executes Python code <strong>row by row</strong>.</p>
 </blockquote>
-<p>This is the main shortcoming, rather than doing things all at once, its going through, one at a time and this takes time while simultaneously not allowing your computer to work as hard as it could using other methods.This is why the difference is much more noticeable on larger datasets.</p>
-<section id="example-basic-use-for-.apply" class="level3">
-<h3 class="anchored" data-anchor-id="example-basic-use-for-.apply">Example: Basic use for <code>.apply()</code></h3>
+<p>That’s its main shortcoming. Instead of doing the work all at once, it steps through rows one at a time in Python — slower, and it can’t take advantage of optimized array operations. That’s why the difference only really shows up on larger datasets.</p>
+<section id="example-basic-use-of-.apply" class="level3">
+<h3 class="anchored" data-anchor-id="example-basic-use-of-.apply">Example: basic use of <code>.apply()</code></h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
@@ -474,7 +428,7 @@ window.Quarto = {
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"result"</span>] <span class="op">=</span> df[<span class="st">"score"</span>].<span class="bu">apply</span>(pass_fail)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is a great use for <code>apply()</code>, it keeps the code intuitive and since it isn’t very large, we dont even notice the extra time it takes.</p>
+<p>This is a good use of <code>.apply()</code> — it keeps the code intuitive, and at this size you won’t even notice the extra time.</p>
 <hr>
 </section>
 </section>
@@ -482,13 +436,13 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="when-to-use-.apply">When to use <code>.apply()</code></h2>
 <p><code>.apply()</code> makes the most sense when:</p>
 <ul>
-<li>When your logic is <strong>complex</strong> and hard to vectorize</li>
+<li>Your logic is <strong>complex</strong> and hard to vectorize</li>
 <li>You have conditional transformations</li>
-<li>You are in the <em>EDA</em> phase of your analysis</li>
-<li>Your dataset is small enough that you aren’t worried about how long it takes</li>
+<li>You’re in the EDA phase of an analysis</li>
+<li>Your dataset is small enough that speed doesn’t matter</li>
 </ul>
 <section id="example-multi-level-grading-logic" class="level3">
-<h3 class="anchored" data-anchor-id="example-multi-level-grading-logic">Example: Multi-Level Grading Logic</h3>
+<h3 class="anchored" data-anchor-id="example-multi-level-grading-logic">Example: multi-level grading logic</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> categorize(score):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">90</span>:</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"A"</span></span>
@@ -501,63 +455,61 @@ window.Quarto = {
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"grade"</span>] <span class="op">=</span> df[<span class="st">"score"</span>].<span class="bu">apply</span>(categorize)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Similarly to the previous example, this helps the code to be easy to read and understand.</p>
+<p>Like the earlier example, it keeps the code easy to read — which is often worth more than the milliseconds it saves.</p>
 <hr>
 </section>
 </section>
-<section id="when-.apply-could-be-the-wrong-choice" class="level2">
-<h2 class="anchored" data-anchor-id="when-.apply-could-be-the-wrong-choice">When <code>.apply()</code> could be the wrong choice</h2>
-<p>The biggest issue is size.</p>
-<p><code>.apply()</code> as mentioned before works almost like a loop, meaning it performs the operations over and over where as other methods can do it all at once. It still does it very quickly so unless you’re dealing with hundreds of rows it probably wont be a problem but sometimes we are working with millions of rows and that can have a huge difference.</p>
-<p>An example of <code>.apply()</code> not being ideal is finding a mean:</p>
+<section id="when-.apply-is-the-wrong-choice" class="level2">
+<h2 class="anchored" data-anchor-id="when-.apply-is-the-wrong-choice">When <code>.apply()</code> is the wrong choice</h2>
+<p>The biggest factor is size.</p>
+<p><code>.apply()</code> runs the same operation over and over, where vectorized methods do it all at once. It’s still fast — a few hundred rows won’t matter — but at millions of rows the gap is huge.</p>
+<p>A classic example is computing a mean:</p>
 <p><span class="math display">\[
 \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
 \]</span></p>
-<p>Being able to write it as a simple formula is a big hint that alternative options will be feasible and doing something like this in a loop will take forever. So what are your options?</p>
+<p>When the math reduces to a simple formula like this, that’s usually a hint a vectorized option already exists — and doing it in a loop will be painfully slow. So what are the alternatives?</p>
 <hr>
 </section>
 <section id="vectorization" class="level2">
 <h2 class="anchored" data-anchor-id="vectorization">Vectorization</h2>
-<p>Bringing us back to Linear algebra and using vectors can help us do some of our computations way more efficiently.</p>
-<p>You may be thinking that this is great for numbers but we can also use it with boolean data.</p>
-<section id="example-.apply-returning-a-boolean-value" class="level3">
-<h3 class="anchored" data-anchor-id="example-.apply-returning-a-boolean-value">Example: <code>.apply()</code> returning a boolean value</h3>
+<p>Vectorized operations work on entire arrays at once. And it’s not just numbers — boolean comparisons vectorize too.</p>
+<section id="example-the-boolean-version" class="level3">
+<h3 class="anchored" data-anchor-id="example-the-boolean-version">Example: the boolean version</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"result_vectorized"</span>] <span class="op">=</span> df[<span class="st">"score"</span>] <span class="op">&gt;=</span> <span class="dv">70</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This adds a new column to our dataframe which we can compare to our earlier results, this time it returns <strong>True</strong> or <strong>False</strong> which is a little bit less readable but often we would want it that way anyway. Another limitation is that our grade column is going to be much harder to replicate. As you can see by the code though, once you’re familiar with how it works, its more concise and easier to read.</p>
-<p>The reason this is so much faster is because it converts the columns into vectors and does everything all at once rather than every row individually.</p>
-<p>Since optimization can be really important, Pandas has published official documentation to improve performance. <a href="https://pandas.pydata.org/docs/user_guide/enhancingperf.html">Link Here</a>.</p>
+<p>This adds a column we can compare to the earlier result. It returns <code>True</code>/ <code>False</code> instead of “Pass”/“Fail” — less pretty, but often what you want anyway. The letter-grade column is harder to vectorize (though <code>np.select</code> can handle it), but once you’re used to the style it’s more concise than <code>.apply()</code>.</p>
+<p>The speed comes from running the operation over the whole array in optimized code, instead of calling Python once per row.</p>
+<p>If you want to go further, the Pandas docs have a dedicated <a href="https://pandas.pydata.org/docs/user_guide/enhancingperf.html">performance guide</a>.</p>
 <hr>
 </section>
 </section>
 <section id="visualizing-the-difference" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-the-difference">Visualizing the Difference</h2>
-<p><img src="ApplyVSVector.png" class="img-fluid">{fig-alt=“Image comparing loops (Apply function) vs vectorized logic}</p>
-<p><em>Figure: Vectorized operations operate on entire arrays at once, rather than looping through rows individually.</em></p>
+<h2 class="anchored" data-anchor-id="visualizing-the-difference">Visualizing the difference</h2>
+<p><img src="ApplyVSVector.png" class="img-fluid" alt="Diagram comparing a row-by-row loop against vectorized operations"></p>
+<p><em>Figure: Vectorized operations work on entire arrays at once rather than looping through rows individually.</em></p>
 <hr>
 </section>
-<section id="just-to-reiterate" class="level2">
-<h2 class="anchored" data-anchor-id="just-to-reiterate">Just to Reiterate</h2>
-<p>Before using the <code>.apply()</code> function:</p>
+<section id="a-quick-check-before-reaching-for-.apply" class="level2">
+<h2 class="anchored" data-anchor-id="a-quick-check-before-reaching-for-.apply">A quick check before reaching for <code>.apply()</code></h2>
+<p>Ask yourself:</p>
 <ol type="1">
-<li>Is this logic simple?</li>
-<li>Is there a built-in Pandas function for this?</li>
-<li>Would a Boolean response work?</li>
+<li>Is the logic simple?</li>
+<li>Is there a built-in Pandas method for it?</li>
+<li>Would a boolean mask work instead?</li>
 </ol>
-<p>If you answer <em>yes</em> to any of these, consider avoiding <code>.apply()</code></p>
+<p>If you answer <em>yes</em> to any of these, skip <code>.apply()</code>.</p>
 <hr>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p><code>.apply()</code> is great and extremely useful in many ways but it isn’t the best tool for every job.</p>
-<p>Steps to take:</p>
+<p><code>.apply()</code> is genuinely useful — it just isn’t the right tool for every job.</p>
+<p>My order of operations:</p>
 <ol type="1">
-<li>Utilize built-in Pandas methods whenever possible<br>
-</li>
-<li>Try Vectorized operations</li>
-<li>Use <code>.apply()</code> for complex custom transformations</li>
+<li>Use a built-in Pandas method if one exists</li>
+<li>Otherwise vectorize the operation</li>
+<li>Use <code>.apply()</code> for the complex cases that don’t vectorize cleanly</li>
 </ol>
-<p>Even if you’re currently working with smaller data where efficiency isn’t a huge priority, consider practicing more efficient methods to build those skills and to be ready for larger datasets.</p>
+<p>Even if your current data is small, it’s worth building the vectorization habit now — it’ll be there when the data isn’t.</p>
 
 
 <!-- -->
@@ -1018,7 +970,7 @@ window.Quarto = {
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Apply Function VS Vectorized Operations"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Apply() vs. Vectorized Operations in Pandas"</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2/27/2026"</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Matthew Conger"</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Pandas `.apply()` vs vectorized operations — when row-wise apply is fine and when vectorization wins on speed."</span></span>
@@ -1026,152 +978,174 @@ window.Quarto = {
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">  eval: false</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu"># When should we be using the `.apply()` function in Pandas</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu"># When should you reach for `.apply()` in Pandas?</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>In Class I have been learning about how to utilize **Pandas** in my data cleaning and analysis. One of the earliest functions we learned is the <span class="in">`.apply()`</span> function. This is a super useful function that we can use to make changes to all of our rows in one call. </span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>The downside is, it isn't always the most efficient. This often wont make a huge difference but if we are working with large data sets, it can cut your run time down by a lot.</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>In class I've been learning to use Pandas for data cleaning and analysis. One</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>of the first functions we covered was <span class="in">`.apply()`</span>, which lets you transform</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>every row in a single call.</span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>In this article, I hope to explain:</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How does <span class="in">`.apply()`</span> work?</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When should we use it?</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>What is the alternative?</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>It isn't always the most efficient option, though. Most of the time it</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>doesn't matter — but on large datasets it can cut your run time down</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>significantly.</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>In this article I want to cover:</span>
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>Having an *understanding* of <span class="in">`apply()`</span> and its shortcomings will help you spend less time waiting on your computer and make you a better Data Scientist</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>How does <span class="in">`.apply()`</span> work?</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>When should you use it?</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>What's the alternative?</span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## How does `.apply()` Work?</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>The <span class="in">`.apply()`</span> function takes another function and applies it to each row or column  in a Series or DataFrame.</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>If it sounds like a loop, that's because it kind of is one.</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`.apply()`</span><span class="at"> executes Python code **row-by-row**.</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>This is the main shortcoming, rather than doing things all at once, its going through, one at a time and this takes time while simultaneously not allowing your computer to work as hard as it could using other methods.This is why the difference is much more noticeable on larger datasets.</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>Understanding where <span class="in">`.apply()`</span> falls short will save you waiting on your</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>computer — and make you a better data scientist.</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## How does `.apply()` work?</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> takes another function and runs it on each row or column of a</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>Series or DataFrame.</span>
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: Basic use for `.apply()`</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"score"</span>: [<span class="dv">72</span>, <span class="dv">88</span>, <span class="dv">95</span>, <span class="dv">60</span>, <span class="dv">83</span>]</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pass_fail(x):</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Pass"</span> <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">70</span> <span class="cf">else</span> <span class="st">"Fail"</span></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"result"</span>] <span class="op">=</span> df[<span class="st">"score"</span>].<span class="bu">apply</span>(pass_fail)</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>df</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>This is a great use for <span class="in">`apply()`</span>, it keeps the code intuitive and since it isn't very large, we dont even notice the extra time it takes.</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>If that sounds like a loop, that's because it basically is one:</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; </span><span class="in">`.apply()`</span><span class="at"> executes Python code **row by row**.</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>That's its main shortcoming. Instead of doing the work all at once, it steps</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>through rows one at a time in Python — slower, and it can't take advantage of</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>optimized array operations. That's why the difference only really shows up on</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>larger datasets.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: basic use of `.apply()`</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"score"</span>: [<span class="dv">72</span>, <span class="dv">88</span>, <span class="dv">95</span>, <span class="dv">60</span>, <span class="dv">83</span>]</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="fu">## When to use `.apply()`</span></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> makes the most sense when:</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>When your logic is **complex** and hard to vectorize</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>You have conditional transformations</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>You are in the *EDA* phase of your analysis</span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Your dataset is small enough that you aren't worried about how long it takes</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: Multi-Level Grading Logic</span></span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> categorize(score):</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">90</span>:</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"A"</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> score <span class="op">&gt;=</span> <span class="dv">80</span>:</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"B"</span></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> score <span class="op">&gt;=</span> <span class="dv">70</span>:</span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"C"</span></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Below C"</span></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"grade"</span>] <span class="op">=</span> df[<span class="st">"score"</span>].<span class="bu">apply</span>(categorize)</span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>df</span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>Similarly to the previous example, this helps the code to be easy to read and understand.</span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## When `.apply()` could be the wrong choice</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pass_fail(x):</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Pass"</span> <span class="cf">if</span> x <span class="op">&gt;=</span> <span class="dv">70</span> <span class="cf">else</span> <span class="st">"Fail"</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"result"</span>] <span class="op">=</span> df[<span class="st">"score"</span>].<span class="bu">apply</span>(pass_fail)</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>df</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>This is a good use of <span class="in">`.apply()`</span> — it keeps the code intuitive, and at this</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>size you won't even notice the extra time.</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## When to use `.apply()`</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> makes the most sense when:</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Your logic is **complex** and hard to vectorize</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>You have conditional transformations</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>You're in the EDA phase of an analysis</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Your dataset is small enough that speed doesn't matter</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: multi-level grading logic</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> categorize(score):</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> score <span class="op">&gt;=</span> <span class="dv">90</span>:</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"A"</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> score <span class="op">&gt;=</span> <span class="dv">80</span>:</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"B"</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> score <span class="op">&gt;=</span> <span class="dv">70</span>:</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"C"</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Below C"</span></span>
 <span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>The biggest issue is size.</span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> as mentioned before works almost like a loop, meaning it performs the operations over and over where as other methods can do it all at once. It still does it very quickly so unless you're dealing with hundreds of rows it probably wont be a problem but sometimes we are working with millions of rows and that can have a huge difference.</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"grade"</span>] <span class="op">=</span> df[<span class="st">"score"</span>].<span class="bu">apply</span>(categorize)</span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>df</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>An example of <span class="in">`.apply()`</span> not being ideal is finding a mean:</span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>Being able to write it as a simple formula is a big hint that alternative options will be feasible and doing something like this in a loop will take forever. So what are your options?</span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Vectorization</span></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>Bringing us back to Linear algebra and using vectors can help us do some of our computations way more efficiently.</span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>You may be thinking that this is great for numbers but we can also use it with boolean data.</span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: `.apply()` returning a boolean value</span></span>
-<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
-<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"result_vectorized"</span>] <span class="op">=</span> df[<span class="st">"score"</span>] <span class="op">&gt;=</span> <span class="dv">70</span></span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>df</span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>This adds a new column to our dataframe which we can compare to our earlier results, this time it returns **True** or **False** which is a little bit less readable but often we would want it that way anyway. Another limitation is that our grade column is going to be much harder to replicate. As you can see by the code though, once you're familiar with how it works, its more concise and easier to read.</span>
-<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>The reason this is so much faster is because it converts the columns into vectors and does everything all at once rather than every row individually.</span>
-<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>Since optimization can be really important, Pandas has published official documentation to improve performance. </span>
-<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Link Here</span><span class="co">](https://pandas.pydata.org/docs/user_guide/enhancingperf.html)</span>.</span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualizing the Difference</span></span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="al">![](ApplyVSVector.png)</span>{fig-alt="Image comparing loops (Apply function) vs vectorized logic}</span>
-<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>*Figure: Vectorized operations operate on entire arrays at once, rather than looping through rows individually.*</span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>Like the earlier example, it keeps the code easy to read — which is often</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>worth more than the milliseconds it saves.</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## When `.apply()` is the wrong choice</span></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>The biggest factor is size.</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> runs the same operation over and over, where vectorized methods do</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>it all at once. It's still fast — a few hundred rows won't matter — but at</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>millions of rows the gap is huge.</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>A classic example is computing a mean:</span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i</span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>When the math reduces to a simple formula like this, that's usually a hint a</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>vectorized option already exists — and doing it in a loop will be painfully</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>slow. So what are the alternatives?</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Vectorization</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>Vectorized operations work on entire arrays at once. And it's not just</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>numbers — boolean comparisons vectorize too.</span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example: the boolean version</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"result_vectorized"</span>] <span class="op">=</span> df[<span class="st">"score"</span>] <span class="op">&gt;=</span> <span class="dv">70</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>df</span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## Just to Reiterate</span></span>
-<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>Before using the <span class="in">`.apply()`</span> function:</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>This adds a column we can compare to the earlier result. It returns <span class="in">`True`</span>/</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="in">`False`</span> instead of "Pass"/"Fail" — less pretty, but often what you want</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>anyway. The letter-grade column is harder to vectorize (though <span class="in">`np.select`</span></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>can handle it), but once you're used to the style it's more concise than</span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span>.</span>
 <span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>Is this logic simple?</span>
-<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>Is there a built-in Pandas function for this?</span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>Would a Boolean response work?</span>
-<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>If you answer *yes* to any of these, consider avoiding <span class="in">`.apply()`</span></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>The speed comes from running the operation over the whole array in optimized</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>code, instead of calling Python once per row.</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>If you want to go further, the Pandas docs have a dedicated</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">performance guide</span><span class="co">](https://pandas.pydata.org/docs/user_guide/enhancingperf.html)</span>.</span>
 <span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
 <span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualizing the difference</span></span>
 <span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> is great and extremely useful in many ways but it isn't the best tool for every job.</span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="al">![](ApplyVSVector.png)</span>{fig-alt="Diagram comparing a row-by-row loop against vectorized operations"}</span>
 <span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>Steps to take: </span>
-<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Utilize built-in Pandas methods whenever possible  </span>
-<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Try Vectorized operations</span>
-<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Use <span class="in">`.apply()`</span> for complex custom transformations</span>
-<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>Even if you're currently working with smaller data where efficiency isn't a huge priority, consider practicing more efficient methods to build those skills and to be ready for larger datasets.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>*Figure: Vectorized operations work on entire arrays at once rather than</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>looping through rows individually.*</span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## A quick check before reaching for `.apply()`</span></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a>Ask yourself:</span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Is the logic simple?</span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Is there a built-in Pandas method for it?</span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Would a boolean mask work instead?</span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>If you answer *yes* to any of these, skip <span class="in">`.apply()`</span>.</span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="in">`.apply()`</span> is genuinely useful — it just isn't the right tool for every job.</span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>My order of operations:</span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Use a built-in Pandas method if one exists</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Otherwise vectorize the operation</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Use <span class="in">`.apply()`</span> for the complex cases that don't vectorize cleanly</span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>Even if your current data is small, it's worth building the vectorization</span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a>habit now — it'll be there when the data isn't.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
