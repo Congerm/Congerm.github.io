@@ -362,7 +362,7 @@
     "href": "index.html#featured-work",
     "title": "Matthew Conger",
     "section": "Featured work",
-    "text": "Featured work\n\n\n\nPost-Earnings Drift\nDo S&P 500 prices fully adjust on filing day? A technical report applying functional data analysis to SEC filing windows, 2015–2025.\nStatistics Finance R\n\n\n\n\nGC Analysis\nScraping + NLP embeddings over decades of General Conference talks, with its own Quarto site and Streamlit app.\nPython NLP Quarto\n\n\n\n\nData Platform\nA working warehouse on Supabase Postgres — raw file and API ingestion, dbt staging/intermediate/marts, migrations, scheduled runs.\ndbt Supabase"
+    "text": "Featured work\n\n\n\nData Portal\nA live market-and-news portal on Supabase Postgres — three user tiers whose access is enforced inside the database, live charts, a watchlist, and a read-only SQL console. IS 302 case study.\nCase study · Live app\nPostgreSQL Supabase\n\n\n\n\nPost-Earnings Drift\nDo S&P 500 prices fully adjust on filing day? A technical report applying functional data analysis to SEC filing windows, 2015–2025.\nStatistics Finance R\n\n\n\n\nGC Analysis\nScraping + NLP embeddings over decades of General Conference talks, with its own Quarto site and Streamlit app.\nPython NLP Quarto\n\n\n\n\nData Platform\nA working warehouse on Supabase Postgres — raw file and API ingestion, dbt staging/intermediate/marts, migrations, scheduled runs.\ndbt Supabase"
   },
   {
     "objectID": "platform.html",
