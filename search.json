@@ -227,7 +227,19 @@
     "href": "projects/data-portal.html",
     "title": "A Permission-Aware Market & News Data Portal",
     "section": "",
-    "text": "I designed and built a PostgreSQL-backed data portal that serves stock-market and financial-news data to three tiers of users — anonymous guests, signed-in members, and admins — with what each user sees enforced inside the database itself. The database runs on Supabase, and the interface is a static site with live charts, an interactive article map, a personal watchlist, and a read-only SQL console.",
+    "text": "I designed and built a PostgreSQL-backed data portal that serves stock-market and financial-news data to three tiers of users — anonymous guests, signed-in members, and admins — with what each user sees enforced inside the database itself. The database runs on Supabase, and the interface is a static site with live charts, an interactive article map, a personal watchlist, and a read-only SQL console.\n\nRole: sole designer/developer (schema, backend functions, frontend)\nTools: PostgreSQL on Supabase (tables, views, SECURITY DEFINER functions, Supabase Auth), Quarto + GitHub Pages for the site, supabase-js for auth and RPC calls, D3 + Observable Plot for charts, Mermaid for the live schema map, Devin (AI pair programmer) for implementation help, Google Colab for the analysis notebook\nLive application: congerm.github.io/login.html",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#overview",
+    "href": "projects/data-portal.html#overview",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "",
+    "text": "I designed and built a PostgreSQL-backed data portal that serves stock-market and financial-news data to three tiers of users — anonymous guests, signed-in members, and admins — with what each user sees enforced inside the database itself. The database runs on Supabase, and the interface is a static site with live charts, an interactive article map, a personal watchlist, and a read-only SQL console.\n\nRole: sole designer/developer (schema, backend functions, frontend)\nTools: PostgreSQL on Supabase (tables, views, SECURITY DEFINER functions, Supabase Auth), Quarto + GitHub Pages for the site, supabase-js for auth and RPC calls, D3 + Observable Plot for charts, Mermaid for the live schema map, Devin (AI pair programmer) for implementation help, Google Colab for the analysis notebook\nLive application: congerm.github.io/login.html",
     "crumbs": [
       "Home",
       "Projects",
