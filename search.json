@@ -1,0 +1,595 @@
+[
+  {
+    "objectID": "portal/stocks.html",
+    "href": "portal/stocks.html",
+    "title": "Data Portal — Stocks",
+    "section": "",
+    "text": "Stocks & Prices\nS&P 500 universe: composition, filings, listings — and derived trend views for members. Back to portal\n\n\n\nSector composition\n\n\n\n\n\n\n\nSEC filings activity\n\n\nFilings per month over the last 5 years, by form type.\n\n\n\n\n\n\n\nListings by exchange\n\n\n\n\n\n\n\nSector price trend trend-only\n\n\nIndexed so each sector starts at 100 — underlying values are not shown.\n\n\n\n\n\n\n\nEarnings beat / miss rate trend-only\n\n\n\n\n\n\n\nAnalyst rating mix trend-only\n\n\n\n\n\n\n\nInsider transaction direction trend-only\n\n\nBuys vs. sells per month, summed across sectors.\n\n\n\n\n\n\n\nMy watchlist\n\n\nTickers you’re following — saved to your account.\n\n\nTicker  Note  Add\n\n\n\n\n\n\n\nTicker prices\n\n\nTicker  From  To  Load\n\n\n\n\n\n\n\n\n\n\nSchema map — stocks\n\n\n\n\n\n\nS&P 500 constituents: Wikipedia (CC BY-SA 4.0) · Filings: SEC EDGAR · Market-data views are derived trends from licensed sources; underlying values are not shown."
+  },
+  {
+    "objectID": "portal/news.html",
+    "href": "portal/news.html",
+    "title": "Data Portal — News",
+    "section": "",
+    "text": "News Corpus\nScraped headlines with ticker links, sentiment scores, and embeddings. Back to portal\n\n\n\nArticle volume\n\n\n\n\n\n\n\nSentiment trend\n\n\nMean sentiment score per week by outlet.\n\n\n\n\n\n\n\nTop tickers\n\n\n\n\n\n\n\nEmbedding map\n\n\nEach point is an article projected to 2D. Click a point to open the article.\n\n\n\n\n\n\n\nArticle detail\n\n\nAdmin only — click a point on the map above to load the stored detail.\n\n\n\n\n\n\n\nClusters\n\n\n\n\n\n\n\nSchema map — news\n\n\n\n\n\n\nHeadlines link to original publishers; article text is not stored or shown here."
+  },
+  {
+    "objectID": "portal/combined.html",
+    "href": "portal/combined.html",
+    "title": "Data Portal — Combined",
+    "section": "",
+    "text": "Combined Views\nCross-dataset joins between the stocks universe and the news corpus. Back to portal\n\n\n\nSector sentiment trend-only\n\n\n\n\n\n\n\n\n\n\nNews around SEC filings\n\n\nArticle volume in the days before/after a filing (offset 0 = filing day).\n\n\n\n\n\n\n\nSentiment vs. price direction trend-only\n\n\nShare of mentions followed by an upward move, by horizon.\n\n\n\n\n\n\nS&P 500 constituents: Wikipedia (CC BY-SA 4.0) · Filings: SEC EDGAR · Market-data views are derived trends from licensed sources; underlying values are not shown."
+  },
+  {
+    "objectID": "articles/stat469-food-cost.html",
+    "href": "articles/stat469-food-cost.html",
+    "title": "How Income Relates to Restaurant Spending",
+    "section": "",
+    "text": "A client-facing report for the National Restaurant Association built on the Food Demand Survey (523 households). Weekly food-away-from-home spending is modeled against annual income with splines inside a GAMLSS framework, capturing both the nonlinear mean relationship and the growing variance at high incomes.\n\nReport: Food-Cost-Project.pdf\nSource: Food Cost Project.qmd\nR GAMLSS Splines Report",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "How Income Relates to Restaurant Spending"
+    ]
+  },
+  {
+    "objectID": "articles/pead-report.html",
+    "href": "articles/pead-report.html",
+    "title": "Post-Earnings Announcement Drift in S&P 500 Companies, 2015–2025",
+    "section": "",
+    "text": "Do stock prices fully adjust on the day of an earnings announcement, or does a measurable post-announcement window remain? This report examines the behavior of stock-return variance in the days surrounding SEC quarterly and annual filings for S&P 500 companies from 2015 to 2025, applying the cumulative sum of squares methodology of Inclan & Tiao (1994) within a functional data framework.\nWritten as the final project for BYU’s advanced technical-writing course — a professionally formatted analytical report with a letter of transmittal, executive summary, figures, and an MLA 9 bibliography.\n\n\n\nRead it: Full report (PDF)\nAnalysis code is private — available on request. pead_analysis.R reproduces every figure.\nStatistics Finance R Technical Writing\n\n\n\n\nThe supporting pipeline: filing dates and prices come from the Post-Earnings Drift data acquisition project; the functional-data analysis is written up separately in FDA — Filings & Intraday Returns.\nData Acquisition SEC EDGAR",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Post-Earnings Announcement Drift in S&P 500 Companies, 2015–2025"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html",
+    "href": "articles/blog-data-acquisition.html",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "",
+    "text": "This dataset comes from two sources: Yahoo Finance’s API for historical prices on every company currently traded on the NASDAQ, and the SEC EDGAR API for the dates those companies filed annual and quarterly reports. EDGAR keys companies by CIK rather than ticker, so I also used a small lookup API to translate ticker symbols into CIKs before requesting filings.\nI then combined the two sources into a single dataset designed to answer my question.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#introduction",
+    "href": "articles/blog-data-acquisition.html#introduction",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "",
+    "text": "This dataset comes from two sources: Yahoo Finance’s API for historical prices on every company currently traded on the NASDAQ, and the SEC EDGAR API for the dates those companies filed annual and quarterly reports. EDGAR keys companies by CIK rather than ticker, so I also used a small lookup API to translate ticker symbols into CIKs before requesting filings.\nI then combined the two sources into a single dataset designed to answer my question.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#motivating-question",
+    "href": "articles/blog-data-acquisition.html#motivating-question",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Motivating question",
+    "text": "Motivating question\n\nDo stock prices fully adjust on the day of an earnings announcement, or is there post-earnings drift?\n\nEarnings announcements move prices — that part is not in question. For a long time, the accepted view was that prices keep adjusting for weeks after the report; that lingering adjustment is the “post-earnings drift.” More recently, with reports circulating instantly, some argue the market absorbs the news much faster — possibly within the first day.\nMy aim is to compare adjustment speed in pre-2010 markets against 2010–2025 and test whether the difference is statistically significant.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#data-sources",
+    "href": "articles/blog-data-acquisition.html#data-sources",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Data sources",
+    "text": "Data sources\n\nSEC EDGAR API — filing types (10-K, 10-Q, …) and filing dates\nYahoo Finance (yfinance) — historical daily prices\n\nBoth are widely used in financial research and publicly accessible, and I stayed within each API’s documented usage guidelines.\n\nSEC EDGAR API\nThe SEC exposes EDGAR through a public API; I used it for filing types and filing dates.\nSEC EDGAR API documentation\n\n\nYahoo Finance\nPrices came from Yahoo Finance via the yfinance Python package rather than raw HTTP requests.\nyfinance on GitHub",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#storing-the-data",
+    "href": "articles/blog-data-acquisition.html#storing-the-data",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Storing the data",
+    "text": "Storing the data\nI saved each company’s prices as its own CSV (&lt;ticker&gt;.csv), so the directory itself is the index. Filing dates went into a single JSON file keyed by ticker, with an entry per document type and its list of dates.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#combining-the-datasets",
+    "href": "articles/blog-data-acquisition.html#combining-the-datasets",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Combining the datasets",
+    "text": "Combining the datasets\nTo build the dataset, I loaded the filing dates, looped over tickers, and for each filing date joined in the company’s price CSV. For every filing I recorded five values:\n\nthe percent change in price on the filing day\nthe percent change the day after\nthe average percent change over days 2–4\nthe average percent change over days 5–10\nthe average percent change over days 11–30\n\nEach filing becomes one row with those columns plus the ticker and date.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#overview-of-the-final-dataset",
+    "href": "articles/blog-data-acquisition.html#overview-of-the-final-dataset",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Overview of the final dataset",
+    "text": "Overview of the final dataset\n\nRows: 186,386\nColumns: 7\n\n\nData dictionary\n\n\n\n\n\n\n\nFeature\nDescription\n\n\n\n\nticker\nStock ticker symbol\n\n\nfiling_date\nDate the filing was submitted to the SEC\n\n\nclose_pct_day0\nPercent change in price on the day of filing\n\n\nclose_pct_day1\nPercent change in price on the day after filing\n\n\nmean_close_pct_days2_4\nAverage percent change over days 2–4 after filing\n\n\nmean_close_pct_days5_10\nAverage percent change over days 5–10 after filing\n\n\nmean_close_pct_days11_30\nAverage percent change over days 11–30 after filing",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#cleaning-and-transformations",
+    "href": "articles/blog-data-acquisition.html#cleaning-and-transformations",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Cleaning and transformations",
+    "text": "Cleaning and transformations\n\nConverted the JSON filing data to CSV\nNormalized all dates to one format\nFiltered filing types to quarterly and annual reports only",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#data-quality-considerations",
+    "href": "articles/blog-data-acquisition.html#data-quality-considerations",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Data quality considerations",
+    "text": "Data quality considerations\n\nMissing data\n\nSome companies have incomplete price history\nCompanies listed at different times, so history depth varies a lot\n\n\n\nCoverage\nLimited to companies traded on the NASDAQ with available price history and SEC filings.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#reproducibility-and-code",
+    "href": "articles/blog-data-acquisition.html#reproducibility-and-code",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Reproducibility and code",
+    "text": "Reproducibility and code\nAll of the collection code is public:\nGitHub repository — project code\nIt includes the API collection scripts, the cleaning and transformation steps, and the dataset-generation code — a good starting point if you’re building a similar dataset.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#further-resources",
+    "href": "articles/blog-data-acquisition.html#further-resources",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Further resources",
+    "text": "Further resources\n\nSEC EDGAR company filings\nSEC API documentation\nyfinance library",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "articles/blog-data-acquisition.html#conclusion",
+    "href": "articles/blog-data-acquisition.html#conclusion",
+    "title": "Data Acquisition for the Earnings-Drift Analysis",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe takeaway: these datasets are more accessible than they look. Two public APIs and some careful joining gets you a genuinely novel dataset — and a real question to answer with it.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Data Acquisition for the Earnings-Drift Analysis"
+    ]
+  },
+  {
+    "objectID": "projects/utah-housing.html",
+    "href": "projects/utah-housing.html",
+    "title": "Utah Housing Analysis",
+    "section": "",
+    "text": "An end-to-end look at Utah housing data: cleaning, exploration, and modeling in utah_housing_analysis.ipynb, plus a small app (app.py) for interactive exploration.\n\nLive site: congerm.github.io/Utah_Housing_Project\nSource: app.py · utah_housing_analysis.ipynb · full repo\nPython EDA uv",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "Utah Housing Analysis"
+    ]
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Apps, pipelines, and interactive work — each page links to its folder in the monorepo or to its own repository. Report-style analysis and writing lives under Articles.",
+    "crumbs": [
+      "Home",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "projects/index.html#elsewhere-on-github",
+    "href": "projects/index.html#elsewhere-on-github",
+    "title": "Projects",
+    "section": "Elsewhere on GitHub",
+    "text": "Elsewhere on GitHub\nProjects that live in their own repositories — some with their own deployed sites:\n\n\n\nUtah Housing Project\nSTAT 386 final project — its own Quarto site with docs, tutorial, and a technical report. Also archived in projects/utah-housing.\nLive site · Repo\nPython Quarto Live site\n\n\n\n\nGC Analysis\nThe upstream repo for the GC Analysis project — the monorepo copy is the fuller local version.\nRepo\nPython NLP",
+    "crumbs": [
+      "Home",
+      "Projects"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html",
+    "href": "projects/data-portal.html",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "",
+    "text": "I designed and built a PostgreSQL-backed data portal that serves stock-market and financial-news data to three tiers of users — anonymous guests, signed-in members, and admins — with what each user sees enforced inside the database itself. The database runs on Supabase, and the interface is a static site with live charts, an interactive article map, a personal watchlist, and a read-only SQL console.\n\nRole: sole designer/developer (schema, backend functions, frontend)\nTools: PostgreSQL on Supabase (tables, views, SECURITY DEFINER functions, Supabase Auth), Quarto + GitHub Pages for the site, supabase-js for auth and RPC calls, D3 + Observable Plot for charts, Mermaid for the live schema map, Devin (AI pair programmer) for implementation help, Google Colab for the analysis notebook\nLive application: congerm.github.io/login.html",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#overview",
+    "href": "projects/data-portal.html#overview",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "",
+    "text": "I designed and built a PostgreSQL-backed data portal that serves stock-market and financial-news data to three tiers of users — anonymous guests, signed-in members, and admins — with what each user sees enforced inside the database itself. The database runs on Supabase, and the interface is a static site with live charts, an interactive article map, a personal watchlist, and a read-only SQL console.\n\nRole: sole designer/developer (schema, backend functions, frontend)\nTools: PostgreSQL on Supabase (tables, views, SECURITY DEFINER functions, Supabase Auth), Quarto + GitHub Pages for the site, supabase-js for auth and RPC calls, D3 + Observable Plot for charts, Mermaid for the live schema map, Devin (AI pair programmer) for implementation help, Google Colab for the analysis notebook\nLive application: congerm.github.io/login.html",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#the-problem",
+    "href": "projects/data-portal.html#the-problem",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "The Problem",
+    "text": "The Problem\nThis project came out of something I actually do: investment research. I’ve been collecting market data (prices, filings, earnings, analyst ratings, insider transactions) plus a corpus of scraped financial-news articles that I enrich with ticker mentions, sentiment scores, and embeddings. Up to now all of it lived in a warehouse I could only reach from my own machines — useful to me, invisible to everyone else, and not something I could safely share.\nSharing turned out to be the interesting problem:\n\nMixed licensing. Some of my sources are public (SEC filings, Wikipedia’s S&P 500 list, exchange symbol directories, and my own derived data), but the market data vendors I use license their data for personal use only. I can show trends computed from it — I can’t hand out the raw numbers.\nMixed audiences. A recruiter or classmate browsing my site is a guest; a signed-in member should see more; I (the admin) need everything. One static page can’t serve all three unless something enforces the rules.\nNothing to interact with. Members had no way to do anything with the data — no way to keep a list of tickers they follow or shape their own view.\n\nSo the domain has two parts: securities and everything recorded about them, and articles and everything derived from them. Access control is a real requirement of the app, but accounts and permissions are plumbing — they live outside the domain model.\n\nUsers\n\nGuest — no account; browses public data (index composition, filings activity, headlines, sentiment aggregates, the article map).\nMember — signed in; also gets the derived trends built from licensed data (rebased sector price indexes, earnings beat rates, analyst mix, insider direction, sentiment-vs-move stats) and keeps a personal watchlist.\nAdmin — me; additionally reads raw rows (full OHLCV series, article detail with model rationales) and runs read-only SQL against the warehouse.",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#analysis-and-design",
+    "href": "projects/data-portal.html#analysis-and-design",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "Analysis and Design",
+    "text": "Analysis and Design\n\nDomain description\nA Security is issued by a Company and listed on an Exchange. Each security accumulates daily prices, earnings events, a rolling analyst consensus, and insider transactions. Membership in a stock index changes over time, so IndexMembership records when a security was added and removed and which sector it belongs to.\nAn Outlet publishes Articles. One article can mention a bunch of securities and one security shows up in a bunch of articles, so TickerMention is an association class carrying how often the ticker appeared, whether it was in the headline, and how it was found. Each mention gets scored by models (SentimentScore), and each article can hold Embeddings reduced to EmbeddingProjections for the article map.\nUser accounts, roles, and sessions come from the app’s auth layer (Supabase Auth) and are deliberately left out of the domain model.\n\n\nDomain Class Diagram\n\n\n\nUML domain class diagram — 17 classes including the TickerMention association class\n\n\n17 classes including the TickerMention association class, with multiplicities on every association. The diagram was generated by a small Python script that lays out boxes and orthogonal connectors explicitly to minimize crossing lines.\n\n\nKey design decisions\n\nPermissions are enforced in the database, not the page. The site is static, so anyone can open DevTools and read whatever the API returns — hiding numbers in the frontend wouldn’t be real security. Every read goes through a SECURITY DEFINER function in a dedicated portal schema that works out the caller’s tier (Supabase Auth JWT → app.users.role, defaulting to guest) and returns only what that tier may see. The anonymous API role has no grants on the data schemas at all.\nA “derived” level between invisible and readable. Members get structure and server-transformed trends (indexed prices, percentages, medians, counts) but never raw vendor values. That’s what makes licensed market data legitimate to show in a public demo — the trend functions aggregate inside Postgres before any JSON leaves the server.\nArticle bodies stay out of the database. I only store the headline, URL, and derived rows — cheaper, and it respects publisher copyright.\nSentiment attaches to the mention, not the article. One article can say good things about one ticker and bad things about another, so scoring the article–ticker pair is what makes per-ticker sentiment meaningful.\n\n\n\nDeliberately out of scope\n\nAnything but US equities — no options, futures, forex, or non-US listings; daily prices cover the S&P 500 universe, 2015–2025.\nReal-time data — end-of-day prices only; no tick stream.\nAnalyst coverage and ownership detail — analyst estimates, price targets, corporate actions, institutional ownership, and insider rosters are archived in the data lake rather than modeled in the active schema.\nFull article text — copyright and storage; headline + link + derived rows only.\nAccounts and permissions — user accounts, roles, and sessions are the app’s auth layer, separate from the domain tables.",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#the-solution",
+    "href": "projects/data-portal.html#the-solution",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "The Solution",
+    "text": "The Solution\n\nThe database\nThe design is implemented on Supabase in three data schemas plus a published API surface:\n\n\n\n\n\n\n\nSchema\nContents\n\n\n\n\nstocks\nexchanges, companies, securities, index_memberships, daily_prices, sec_filings, earnings_events, analyst_consensus, insiders, insider_transactions\n\n\nnews\noutlets, articles (metadata only), article_tickers, sentiment_scores, article_embeddings, embedding_projections\n\n\napp\nroles, users, role_permissions, sessions, watchlist_entries — application plumbing (auth + member watchlists), outside the domain model\n\n\nportal\n~20 SECURITY DEFINER functions — the only surface the browser can call — plus a private portal_cache materialized view for precomputed trends\n\n\n\nForeign keys tie it together the same way the diagram shows: every fact table references securities.ticker; article_tickers joins articles.id to securities.ticker (the TickerMention association class); sentiment_scores references a mention. The member watchlist (app.watchlist_entries) joins each signed-in user to the securities they follow — kept deliberately thin since the domain itself doesn’t model accounts.\nThe permission layer is table-driven: app.role_permissions maps each role to resource patterns (schema.*, schema.table, schema.table.column) with levels none &lt; derived &lt; read &lt; write, most specific rule wins. Guest gets the public columns, member adds derived trends, admin sees raw values.\nFor grading, a standalone, re-runnable build script (is302_schema.sql) creates an equivalent is302 schema implementing the domain model (the stocks + news tables), indexes on the commonly filtered columns (ticker, dates, article/source links), a reporting view that joins articles → mentions → sentiment → securities → outlets into one per-ticker news summary, and sample data for every table.\n\n\nThe application\nThe portal is a static Quarto site on GitHub Pages. Every chart calls a portal.* RPC; sections that need a higher tier are simply not rendered for lower tiers.\n\n\n\nPage\nWho\nWhat it shows\n\n\n\n\nSign-in\neveryone\nSupabase Auth email+password login, or “continue as guest”\n\n\nPortal home\neveryone\ncards for each section, filtered by what your tier may see; tier badge + sign-in/out\n\n\nStocks\nguest+\nS&P 500 sector composition, SEC filings per month by form type, listings by exchange — plus a live UML schema map built from the permission-aware catalog\n\n\n\nmember\nsector price trend (indexed to 100), earnings beat/miss heat map, analyst rating mix, insider buy/sell direction — all server-derived\n\n\n\nmember\nwatchlist form: add/remove tickers to a personal watchlist, saved to the database\n\n\n\nadmin\nraw OHLCV chart + table for any ticker\n\n\nNews\nguest+\narticle volume by outlet, weekly sentiment trend, top-mentioned tickers, and an interactive UMAP embedding map of the whole corpus (click a point to open the article)\n\n\n\nadmin\narticle detail with per-mention sentiment rationales\n\n\nCombined\nguest+\nsector-level news sentiment; member adds “% of sentiment-labelled mentions followed by an up move over 1/5/20 days”\n\n\nSQL & Map\nguest+\nfull data dictionary + UML schema map for your tier\n\n\n\nadmin\nread-only SQL console (single SELECT, enforced read-only in the function itself)\n\n\n\nQuality view — the embedding map is probably the best thing in the whole app: every article in the corpus as a 2-D point, colored by outlet, clickable to the publisher’s page. Form — the member watchlist (add a ticker with an optional note; the row is written to app.watchlist_entries). Dashboard — the Stocks page is a summary dashboard of composition, filings, listings, and member trend panels; the Combined page is the cross-dataset dashboard.\nThe sign-in view — the only gate in the app. “Continue as guest” hands the browser the anonymous role; a member or admin login mints a Supabase Auth session and upgrades the tier badge:\n\n\n\nSign-in page\n\n\nThe portal hub after landing: each card is a section, and the guest tier only sees the cards its permissions cover — the same grid grows for members and admins:\n\n\n\nPortal home as a guest\n\n\nThe Stocks dashboard as a guest — S&P 500 sector composition with the tier badge visible (“GUEST / Browsing as guest”). Members get extra derived-trend panels below this fold plus the watchlist form; admins get the raw OHLCV panel:\n\n\n\nStocks page sector composition (guest tier)\n\n\nAnd the quality view — the interactive embedding map. Every article in the corpus projected down to two dimensions, colored by outlet, each point linking out to the publisher’s page:\n\n\n\nEmbedding map of the news corpus",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#insights",
+    "href": "projects/data-portal.html#insights",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "Insights",
+    "text": "Insights\nThe analysis notebook asks the obvious question: does a news mention’s sentiment predict what the stock does next? It joins every scored ticker mention to the ticker’s next 21 daily closes, computes 1-, 5-, and 20-trading-day forward returns, and regresses return on sentiment score.\n\n\n\nLeft: mean forward returns after a mention, by sentiment label. Right: each mention’s sentiment score vs. its realized 5-day move, with a fitted regression line.\n\n\nThe honest answer: barely — the lean is right, but it’s way too small to trade. Across 35,508 scored mentions with enough price history, mean 5-day returns do step up with tone (+0.42% after negative mentions, +0.53% neutral, +0.68% positive — widening to +3.2% / +3.3% / +4.1% by 20 days). The OLS slope of 5-day return on sentiment score is +0.19% per unit — statistically nonzero (p = 0.007) at this sample size, but R² = 0.0002. The logistic model agrees it’s weak — the implied chance of an up week only drifts from ~53% after a very negative mention to ~55% after a very positive one (p = 0.076).\nTwo quieter things I found more interesting than the headline:\n\nEverything drifts up together. All three means are positive because the coverage universe is S&P 500 names in a mostly-rising market — sentiment shifts outcomes around a rising baseline rather than calling direction.\nThe score measures tone, not edge. The ordering is right and the slope is statistically detectable, but the size is nowhere near transaction costs — the pipeline is good at describing how articles read, which is exactly what a compliance-safe aggregate should be.\n\nThe caveats are worth stating too: mentions cluster (the same event gets covered by a bunch of outlets, so the rows aren’t really independent), the sample tilts toward large caps with the most coverage, and an association like this isn’t a tradable signal.",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "projects/data-portal.html#reflection",
+    "href": "projects/data-portal.html#reflection",
+    "title": "A Permission-Aware Market & News Data Portal",
+    "section": "Reflection",
+    "text": "Reflection\nHonestly the hardest part wasn’t drawing the diagram — it was the permission model. A static site means anyone can open DevTools and read whatever the API returns, so “hide the values in the chart” isn’t security. What actually works is making the database do the enforcing: one schema of SECURITY DEFINER functions, a table of permission rules, and a “derived” tier that returns transformations (rebased indexes, percentages, counts) computed on the server instead of the raw licensed values. Getting that right took a redesign — the first version just gave members raw read access to the vendor tables.\nThe biggest thing I learned: treating “who can see what” as data (rows in role_permissions, resolved per call) instead of code made the tiers a lot easier to change and audit, and the permission-aware data dictionary basically came for free. I’d also keep the time I spent on the domain model — making TickerMention an association class is the one decision that makes per-ticker sentiment coherent.\nNext up: more outlets and a bigger corpus, alerts on watchlist tickers, and seeing whether the derived-tier idea works for other licensed datasets. If I did it over I’d design the permission rules from day one — retrofitting them onto tables that already existed was the most error-prone part.",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "A Permission-Aware Market & News Data Portal"
+    ]
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Download PDF"
+  },
+  {
+    "objectID": "resume.html#education",
+    "href": "resume.html#education",
+    "title": "Resume",
+    "section": "Education",
+    "text": "Education\nB.S. Statistics: Data Science — Brigham Young University, Sep 2023 – Apr 2027 Minors: Information Systems, Mathematics\nCoursework: Calculus 1 & 2, Linear Algebra, Statistical Modeling 1 & 2, Probability and Inference 1 & 2, Principles of Accounting, Principles of Finance, Econ Principles & Problems."
+  },
+  {
+    "objectID": "resume.html#experience",
+    "href": "resume.html#experience",
+    "title": "Resume",
+    "section": "Experience",
+    "text": "Experience\n\nData Analyst Intern — ProdataKey\nDraper, UT · May 2026 – Aug 2026\n\nGathered requirements from Sales leadership and built a multi-window OLS trend engine on monthly dealer-growth data to classify Slowing, Recovering, and Dormant accounts; validated with unit tests\nShipped an end-to-end dbt + Snowflake pipeline (SQL macros, Snowpark Python, incremental history, latest views) with schema tests\nDelivered Tableau dashboards on precomputed Snowflake trend data — list, detail, and timeline views joined to Salesforce dealer dimensions\nImplemented PII tagging in dbt by classifying sensitive fields in sources and seeds, supporting the organization’s SOC 2 privacy processes\n\n\n\nResearch Assistant — BYU Marriott School of Business (Strategic Management)\nProvo, UT · Apr 2025 – May 2026\n\nAnalyzed cooperative-research survey data with multinomial and ordinal logistic regression, producing insights on employee perceptions of AI\nMigrated a large-scale database from Snowflake to a Linux-based university supercomputer\nProofread statistical components of curriculum materials and research articles\n\n\n\nComputer Programmer (Front-End) — BYU Marriott School of Business (ILABZ)\nProvo, UT · Mar 2024 – Apr 2025\n\nBuilt React components in TypeScript on a seven-member development team\nBuilt and maintained five learning-oriented web applications teaching markets and trade between cultures"
+  },
+  {
+    "objectID": "resume.html#leadership-service",
+    "href": "resume.html#leadership-service",
+    "title": "Resume",
+    "section": "Leadership & Service",
+    "text": "Leadership & Service\n\nVolunteer Representative — The Church of Jesus Christ of Latter-day Saints\nRaleigh, NC · Aug 2021 – Aug 2023\n\nServed for two years supporting community organizations and individuals in need; managed social media initiatives"
+  },
+  {
+    "objectID": "resume.html#skills",
+    "href": "resume.html#skills",
+    "title": "Resume",
+    "section": "Skills",
+    "text": "Skills\n\n\nLanguages\nPython · R · SQL · VBA · TypeScript\n\n\nPlatforms & tools\ndbt · Snowflake · Tableau · AWS · Git/GitHub · SQLite · Linux\n\n\nPython\nPandas · NumPy · SciPy · Matplotlib · BeautifulSoup · openpyxl\n\n\nReporting\nQuarto · Jupyter · Microsoft Office (Word, Excel, PowerPoint)\n\n\nBYU clubs: Statistics Association, Data Science Association, Artificial Intelligence Association."
+  },
+  {
+    "objectID": "resume.html#contact",
+    "href": "resume.html#contact",
+    "title": "Resume",
+    "section": "Contact",
+    "text": "Contact\n\nEmail: matthewdavidconger@gmail.com\nPhone: (801) 979-2539\nGitHub: github.com/congerm\nLinkedIn: linkedin.com/in/conger-matthew"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Matthew Conger",
+    "section": "",
+    "text": "Statistics major at BYU, graduating April 2027. I collect messy data, structure it, and use it to answer real questions.\nSee my projects Read my articles\nMount Timpanogos — Brian Smith, CC BY-SA 3.0"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Matthew Conger",
+    "section": "About me",
+    "text": "About me\nI’m a Statistics major (Data Science emphasis) at BYU, graduating April 2027.\nThis past summer I interned at ProdataKey as a data analyst. My main project was a dbt + Snowflake pipeline that classifies dealer accounts by growth trend, with Tableau dashboards on top for the sales team. Before that I spent a year as a research assistant in the Marriott School of Business — mostly logistic regression on survey data about how employees perceive AI. Before that, a year on a seven-person front-end team at the business school writing React and TypeScript.\nThe common thread is that I like the whole process: getting data that wasn’t meant to be analyzed, cleaning it properly, and ending with an answer someone can use. Apps and pipelines are under Projects; the longer write-ups are under Articles. Everything lives in a private monorepo that also runs the Supabase + dbt data platform underneath the ongoing work."
+  },
+  {
+    "objectID": "index.html#what-i-work-with",
+    "href": "index.html#what-i-work-with",
+    "title": "Matthew Conger",
+    "section": "What I work with",
+    "text": "What I work with\n\n\nData engineering\ndbt · Snowflake · Postgres/Supabase · Tableau · GitHub Actions · ingestion pipelines · web scraping\n\n\nAnalysis & modeling\nPython (pandas/polars, scikit-learn) · R (tidyverse, gamlss, Prophet) · regression · time series · functional data analysis\n\n\nCommunication\nQuarto · technical writing · RevealJS slides · Matplotlib/Seaborn · ggplot2\n\n\nTools\nGit/GitHub · Jupyter · Excel/VBA · uv · Streamlit"
+  },
+  {
+    "objectID": "index.html#featured-work",
+    "href": "index.html#featured-work",
+    "title": "Matthew Conger",
+    "section": "Featured work",
+    "text": "Featured work\n\n\n\nData Portal\nA live market-and-news portal on Supabase Postgres — three user tiers whose access is enforced inside the database, live charts, a watchlist, and a read-only SQL console. IS 302 case study.\nCase study · Live app\nPostgreSQL Supabase\n\n\n\n\nPost-Earnings Drift\nDo S&P 500 prices fully adjust on filing day? A technical report applying functional data analysis to SEC filing windows, 2015–2025.\nStatistics Finance R\n\n\n\n\nGC Analysis\nScraping + NLP embeddings over decades of General Conference talks, with its own Quarto site and Streamlit app.\nPython NLP Quarto\n\n\n\n\nData Platform\nA working warehouse on Supabase Postgres — raw file and API ingestion, dbt staging/intermediate/marts, migrations, scheduled runs.\ndbt Supabase"
+  },
+  {
+    "objectID": "platform.html",
+    "href": "platform.html",
+    "title": "Data Platform",
+    "section": "",
+    "text": "The data/ section of the monorepo is a small but real warehouse stack."
+  },
+  {
+    "objectID": "platform.html#flow",
+    "href": "platform.html#flow",
+    "title": "Data Platform",
+    "section": "Flow",
+    "text": "Flow\ndata/acquisition/&lt;project&gt;/   ──(downloads / scrapes)──▶  data/DATA/&lt;source&gt;/\n                                                            │  uv run ingest\n                                                            ▼\nSupabase:  raw_&lt;source&gt;.*  →  staging (stg_*, views)  →  intermediate (int_*)\n                                                            │\n                                                            ▼\n                                        marts (fct_* / dim_* tables)"
+  },
+  {
+    "objectID": "platform.html#pieces",
+    "href": "platform.html#pieces",
+    "title": "Data Platform",
+    "section": "Pieces",
+    "text": "Pieces\n\n\n\n\n\n\n\n\nComponent\nPath\nWhat it does\n\n\n\n\nDrop zone\ndata/DATA/\nLocal files per source; contents gitignored\n\n\nAcquisition\ndata/acquisition/\nDownloader/scraper projects (e.g. post-earnings-drift)\n\n\nIngestion\ndata/ingestion/\nLoads files + APIs into raw_*, logs runs to meta.ingestion_runs\n\n\ndbt\ndata/dbt/\nstg_/int_/fct_/dim_ layers; dev/ci/prod targets\n\n\nMigrations\ndata/supabase/migrations/\nVersioned DDL for the warehouse"
+  },
+  {
+    "objectID": "platform.html#conventions",
+    "href": "platform.html#conventions",
+    "title": "Data Platform",
+    "section": "Conventions",
+    "text": "Conventions\n\nStaging models are 1:1 with raw tables — rename + cast only.\nMarts are the analytics layer: fct_ for events, dim_ for entities.\ndev target builds into dev_&lt;user&gt;_* schemas; prod builds into bare staging/intermediate/marts on merge or the nightly GitHub Action.\n\nSource is private — available on request."
+  },
+  {
+    "objectID": "login.html",
+    "href": "login.html",
+    "title": "Data Portal — Sign In",
+    "section": "",
+    "text": "Sign in\nAccess the data platform: stock prices, filings & events, the news corpus, and upcoming datasets. Access is tiered — guests get the public views; signed-in users see whatever their account allows.\n\n\nSigned in as .\n\n\nGo to the portal Sign out\n\n\n\nEmail \nPassword \n\nSign in\n\n\n\n\n\nor\n\nContinue as guest\n\nGuest access is limited to base (public) data views."
+  },
+  {
+    "objectID": "projects/gc-analysis.html",
+    "href": "projects/gc-analysis.html",
+    "title": "GC Analysis",
+    "section": "",
+    "text": "STAT 386 final project. A full data-acquisition-to-analysis pipeline:\n\nScrapes talk pages from the Church website (title, speaker, role, kicker, full text, year, conference session)\nCleans speaker roles into short labels\nGenerates embeddings with Ollama for similarity search\nShips a Quarto website and a streamlit_app.py front end\n\n\n\n\nSource: streamlit_app.py · gc_analysis.ipynb\nPython bs4 Ollama Streamlit Quarto\n\n\n\n\nData: gc_talks.csv lives in the platform drop zone (data/DATA/gc-talks/) and loads into raw_gc_talks via the ingestion package.\nData Acquisition\n\n\n\nThe project also exists upstream at Congerm/gc_analysis; the copy here is the fuller local version including the site files.",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "GC Analysis"
+    ]
+  },
+  {
+    "objectID": "projects/post-earnings-drift.html",
+    "href": "projects/post-earnings-drift.html",
+    "title": "Post-Earnings Drift Data Acquisition",
+    "section": "",
+    "text": "The data-acquisition project: pulls daily prices and SEC filing events for hundreds of tickers and combines them into analysis-ready tables (Combined_Data/). This is the “collector” style project that feeds the warehouse — its outputs map onto data/DATA/ sources.\n\nRepo (submodule at data/acquisition/post-earnings-drift): Congerm/Data_Acquisition_Post-Earning_Drift\nThe dataset this pipeline produces feeds the PEAD technical report and the FDA analysis.\nData Acquisition Python yfinance SEC",
+    "crumbs": [
+      "Home",
+      "Projects",
+      "Post-Earnings Drift Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html",
+    "href": "articles/blog-apply-vs-vectorized.html",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "In class I’ve been learning to use Pandas for data cleaning and analysis. One of the first functions we covered was .apply(), which lets you transform every row in a single call.\nIt isn’t always the most efficient option, though. Most of the time it doesn’t matter — but on large datasets it can cut your run time down significantly.\nIn this article I want to cover:\n\nHow does .apply() work?\nWhen should you use it?\nWhat’s the alternative?\n\nUnderstanding where .apply() falls short will save you waiting on your computer — and make you a better data scientist.\n\n\n\n\n.apply() takes another function and runs it on each row or column of a Series or DataFrame.\nIf that sounds like a loop, that’s because it basically is one:\n\n.apply() executes Python code row by row.\n\nThat’s its main shortcoming. Instead of doing the work all at once, it steps through rows one at a time in Python — slower, and it can’t take advantage of optimized array operations. That’s why the difference only really shows up on larger datasets.\n\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"score\": [72, 88, 95, 60, 83]\n})\n\ndef pass_fail(x):\n    return \"Pass\" if x &gt;= 70 else \"Fail\"\n\ndf[\"result\"] = df[\"score\"].apply(pass_fail)\ndf\nThis is a good use of .apply() — it keeps the code intuitive, and at this size you won’t even notice the extra time.\n\n\n\n\n\n.apply() makes the most sense when:\n\nYour logic is complex and hard to vectorize\nYou have conditional transformations\nYou’re in the EDA phase of an analysis\nYour dataset is small enough that speed doesn’t matter\n\n\n\ndef categorize(score):\n    if score &gt;= 90:\n        return \"A\"\n    elif score &gt;= 80:\n        return \"B\"\n    elif score &gt;= 70:\n        return \"C\"\n    else:\n        return \"Below C\"\n\ndf[\"grade\"] = df[\"score\"].apply(categorize)\ndf\nLike the earlier example, it keeps the code easy to read — which is often worth more than the milliseconds it saves.\n\n\n\n\n\nThe biggest factor is size.\n.apply() runs the same operation over and over, where vectorized methods do it all at once. It’s still fast — a few hundred rows won’t matter — but at millions of rows the gap is huge.\nA classic example is computing a mean:\n\\[\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i\n\\]\nWhen the math reduces to a simple formula like this, that’s usually a hint a vectorized option already exists — and doing it in a loop will be painfully slow. So what are the alternatives?\n\n\n\n\nVectorized operations work on entire arrays at once. And it’s not just numbers — boolean comparisons vectorize too.\n\n\ndf[\"result_vectorized\"] = df[\"score\"] &gt;= 70\ndf\nThis adds a column we can compare to the earlier result. It returns True/ False instead of “Pass”/“Fail” — less pretty, but often what you want anyway. The letter-grade column is harder to vectorize (though np.select can handle it), but once you’re used to the style it’s more concise than .apply().\nThe speed comes from running the operation over the whole array in optimized code, instead of calling Python once per row.\nIf you want to go further, the Pandas docs have a dedicated performance guide.\n\n\n\n\n\n\nFigure: Vectorized operations work on entire arrays at once rather than looping through rows individually.\n\n\n\n\nAsk yourself:\n\nIs the logic simple?\nIs there a built-in Pandas method for it?\nWould a boolean mask work instead?\n\nIf you answer yes to any of these, skip .apply().\n\n\n\n\n.apply() is genuinely useful — it just isn’t the right tool for every job.\nMy order of operations:\n\nUse a built-in Pandas method if one exists\nOtherwise vectorize the operation\nUse .apply() for the complex cases that don’t vectorize cleanly\n\nEven if your current data is small, it’s worth building the vectorization habit now — it’ll be there when the data isn’t.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#introduction",
+    "href": "articles/blog-apply-vs-vectorized.html#introduction",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "In class I’ve been learning to use Pandas for data cleaning and analysis. One of the first functions we covered was .apply(), which lets you transform every row in a single call.\nIt isn’t always the most efficient option, though. Most of the time it doesn’t matter — but on large datasets it can cut your run time down significantly.\nIn this article I want to cover:\n\nHow does .apply() work?\nWhen should you use it?\nWhat’s the alternative?\n\nUnderstanding where .apply() falls short will save you waiting on your computer — and make you a better data scientist.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#how-does-.apply-work",
+    "href": "articles/blog-apply-vs-vectorized.html#how-does-.apply-work",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": ".apply() takes another function and runs it on each row or column of a Series or DataFrame.\nIf that sounds like a loop, that’s because it basically is one:\n\n.apply() executes Python code row by row.\n\nThat’s its main shortcoming. Instead of doing the work all at once, it steps through rows one at a time in Python — slower, and it can’t take advantage of optimized array operations. That’s why the difference only really shows up on larger datasets.\n\n\nimport pandas as pd\n\ndf = pd.DataFrame({\n    \"score\": [72, 88, 95, 60, 83]\n})\n\ndef pass_fail(x):\n    return \"Pass\" if x &gt;= 70 else \"Fail\"\n\ndf[\"result\"] = df[\"score\"].apply(pass_fail)\ndf\nThis is a good use of .apply() — it keeps the code intuitive, and at this size you won’t even notice the extra time.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#when-to-use-.apply",
+    "href": "articles/blog-apply-vs-vectorized.html#when-to-use-.apply",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": ".apply() makes the most sense when:\n\nYour logic is complex and hard to vectorize\nYou have conditional transformations\nYou’re in the EDA phase of an analysis\nYour dataset is small enough that speed doesn’t matter\n\n\n\ndef categorize(score):\n    if score &gt;= 90:\n        return \"A\"\n    elif score &gt;= 80:\n        return \"B\"\n    elif score &gt;= 70:\n        return \"C\"\n    else:\n        return \"Below C\"\n\ndf[\"grade\"] = df[\"score\"].apply(categorize)\ndf\nLike the earlier example, it keeps the code easy to read — which is often worth more than the milliseconds it saves.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#when-.apply-is-the-wrong-choice",
+    "href": "articles/blog-apply-vs-vectorized.html#when-.apply-is-the-wrong-choice",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "The biggest factor is size.\n.apply() runs the same operation over and over, where vectorized methods do it all at once. It’s still fast — a few hundred rows won’t matter — but at millions of rows the gap is huge.\nA classic example is computing a mean:\n\\[\n\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i\n\\]\nWhen the math reduces to a simple formula like this, that’s usually a hint a vectorized option already exists — and doing it in a loop will be painfully slow. So what are the alternatives?",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#vectorization",
+    "href": "articles/blog-apply-vs-vectorized.html#vectorization",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "Vectorized operations work on entire arrays at once. And it’s not just numbers — boolean comparisons vectorize too.\n\n\ndf[\"result_vectorized\"] = df[\"score\"] &gt;= 70\ndf\nThis adds a column we can compare to the earlier result. It returns True/ False instead of “Pass”/“Fail” — less pretty, but often what you want anyway. The letter-grade column is harder to vectorize (though np.select can handle it), but once you’re used to the style it’s more concise than .apply().\nThe speed comes from running the operation over the whole array in optimized code, instead of calling Python once per row.\nIf you want to go further, the Pandas docs have a dedicated performance guide.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#visualizing-the-difference",
+    "href": "articles/blog-apply-vs-vectorized.html#visualizing-the-difference",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "Figure: Vectorized operations work on entire arrays at once rather than looping through rows individually.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#a-quick-check-before-reaching-for-.apply",
+    "href": "articles/blog-apply-vs-vectorized.html#a-quick-check-before-reaching-for-.apply",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": "Ask yourself:\n\nIs the logic simple?\nIs there a built-in Pandas method for it?\nWould a boolean mask work instead?\n\nIf you answer yes to any of these, skip .apply().",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/blog-apply-vs-vectorized.html#conclusion",
+    "href": "articles/blog-apply-vs-vectorized.html#conclusion",
+    "title": "Apply() vs. Vectorized Operations in Pandas",
+    "section": "",
+    "text": ".apply() is genuinely useful — it just isn’t the right tool for every job.\nMy order of operations:\n\nUse a built-in Pandas method if one exists\nOtherwise vectorize the operation\nUse .apply() for the complex cases that don’t vectorize cleanly\n\nEven if your current data is small, it’s worth building the vectorization habit now — it’ll be there when the data isn’t.",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Apply() vs. Vectorized Operations in Pandas"
+    ]
+  },
+  {
+    "objectID": "articles/index.html",
+    "href": "articles/index.html",
+    "title": "Articles",
+    "section": "",
+    "text": "Report-style work: technical reports, statistical write-ups, and blog posts. Interactive apps and pipelines live under Projects.\n\n\n\n\n\n\n\n\n\n\n\n\n\nApply() vs. Vectorized Operations in Pandas\n\n\nPandas .apply() vs vectorized operations — when row-wise apply is fine and when vectorization wins on speed.\n\n\n\n\n\n\n\n\n\nData Acquisition for the Earnings-Drift Analysis\n\n\nBuilding the SEC filings + price dataset behind the post-earnings drift study — yfinance, EDGAR, and CIK resolution.\n\n\n\n\n\n\n\n\n\nPost-Earnings Announcement Drift in S&P 500 Companies, 2015–2025\n\n\nTechnical research report: does return variance stay elevated after SEC filings? CUSUM variance-change detection inside a functional data framework.\n\n\n\n\n\n\n\n\n\nVistaLux 2025 Growth Projections\n\n\nSTAT 469 time-series project — forecasting quarterly company growth with Prophet and dynamic regression (ARIMA errors) on macro predictors.\n\n\n\n\n\n\n\n\n\nHow Income Relates to Restaurant Spending\n\n\nSTAT 469 consulting-style report — GAMLSS with splines on Food Demand Survey data: eating-out spending rises quickly then levels off, and gets less predictable at high…\n\n\n\n\n\n\n\n\n\nFunctional Data Analysis — Filings & Intraday Returns\n\n\nSTAT 495R final project applying FDA (FPCA, functional regression) to intraday price curves around SEC filings.\n\n\n\n\n\nNo matching items",
+    "crumbs": [
+      "Home",
+      "Articles"
+    ]
+  },
+  {
+    "objectID": "articles/stat469-company-growth.html",
+    "href": "articles/stat469-company-growth.html",
+    "title": "VistaLux 2025 Growth Projections",
+    "section": "",
+    "text": "A forecasting study presented as RevealJS slides: quarterly growth for the fictional company VistaLux is modeled from macroeconomic predictors (income, production, savings, unemployment) using Facebook Prophet and a dynamic regression with ARIMA errors, then projected through 2025.\n\nSlides: Company-Growth-slides.pdf\nSource: Company Growth.qmd · _compute.R\nR Prophet Time Series RevealJS",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "VistaLux 2025 Growth Projections"
+    ]
+  },
+  {
+    "objectID": "articles/stat495r-fda.html",
+    "href": "articles/stat495r-fda.html",
+    "title": "Functional Data Analysis — Filings & Intraday Returns",
+    "section": "",
+    "text": "Treats intraday price paths as functions rather than points: functional principal components analysis and functional regression on SEC filing event windows.\nThe two raw datasets (83MB + 18MB) live in the platform drop zone at data/DATA/sec-filings/ so they can be ingested into raw_sec_filings — see DATA-MOVED.md in the project folder.\n\nReport: 495report_final.pdf\nCode: analysis code is private — available on request\nThe companion technical-writing version of this study is the PEAD report.\nR Quarto FDA Finance",
+    "crumbs": [
+      "Home",
+      "Articles",
+      "Functional Data Analysis — Filings & Intraday Returns"
+    ]
+  },
+  {
+    "objectID": "portal/index.html",
+    "href": "portal/index.html",
+    "title": "Data Portal",
+    "section": "",
+    "text": "Data Portal\nTiered access to the data platform — what you see depends on your account.\n\n\n\n\nAccess levels can’t be verified right now — the backend may be offline. Pages below may not load.\n\n\n\nStocks & Prices\nSector composition, filings activity, listings — plus member trends and admin ticker charts over the S&P 500 universe.\nOpen Stocks\n\n\nNews Corpus\nArticle volume, sentiment trends, top tickers, and an embedding map of the scraped news corpus.\nOpen News\n\n\nCombined Views\nCross-dataset views: sector sentiment vs. prices, and news volume around SEC filings.\nOpen Combined\n\n\nSQL & Database Map\nFull data dictionary, UML schema map, and a read-only SQL console for admins.\nOpen SQL & Map"
+  },
+  {
+    "objectID": "portal/sql.html",
+    "href": "portal/sql.html",
+    "title": "Data Portal — SQL & Database Map",
+    "section": "",
+    "text": "SQL & Database Map\nEverything your tier can see — tables, columns, relationships — plus a read-only console for admins. Back to portal\n\n\n\nSQL console admin\n\n\nRead-only queries against permitted schemas. Limited to 500 rows.\n\n\n\nRun\n\n\n\n\n\n\n\n\n\nSchema map\n\n\n\n\n\n\nS&P 500 constituents: Wikipedia (CC BY-SA 4.0) · Filings: SEC EDGAR · Market-data views are derived trends from licensed sources; underlying values are not shown."
+  }
+]
