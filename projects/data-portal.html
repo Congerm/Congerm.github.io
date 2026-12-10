@@ -553,7 +553,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>Left: mean forward returns after a mention, by sentiment label. Right: each mention’s sentiment score vs.&nbsp;its realized 5-day move, with a fitted regression line.</figcaption>
 </figure>
 </div>
-<p><strong>The honest answer: barely — the lean is right, but far too small to trade.</strong> Across 35,791 scored mentions with enough price history, mean 5-day returns step up with tone (+0.42% after negative mentions, +0.52% neutral, +0.66% positive — widening to +3.2% / +3.3% / +4.0% by 20 days). The OLS slope of 5-day return on sentiment score is +0.18% per unit: statistically nonzero (p = 0.012) at this sample size, but R² = 0.0002. The logistic model agrees it is weak — the implied chance of an up week drifts only from ~53% after a very negative mention to ~55% after a very positive one (p = 0.108).</p>
+<p><strong>The honest answer: barely — the lean is right, but far too small to trade.</strong> Across 35,508 scored mentions with enough price history, mean 5-day returns step up with tone (+0.42% after negative mentions, +0.53% neutral, +0.68% positive — widening to +3.2% / +3.3% / +4.1% by 20 days). The OLS slope of 5-day return on sentiment score is +0.19% per unit: statistically nonzero (p = 0.007) at this sample size, but R² = 0.0002. The logistic model agrees it is weak — the implied chance of an up week drifts only from ~53% after a very negative mention to ~55% after a very positive one (p = 0.076).</p>
 <p>Two quieter findings are more interesting than the headline:</p>
 <ul>
 <li><strong>Everything drifts up together.</strong> All three means are positive because the coverage universe is S&amp;P 500 names in a mostly-rising market — sentiment tilts outcomes slightly around a rising baseline rather than calling direction.</li>
@@ -1248,14 +1248,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a><span class="al">![Left: mean forward returns after a mention, by sentiment label. Right: each mention's sentiment score vs. its realized 5-day move, with a fitted regression line.](../images/is302-sentiment-vs-returns.png)</span>{fig-alt="Two-panel chart of forward returns by sentiment label, and sentiment score versus realized 5-day return"}</span>
 <span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>**The honest answer: barely — the lean is right, but far too small to</span>
-<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>trade.** Across 35,791 scored mentions with enough price history, mean</span>
-<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>5-day returns step up with tone (+0.42% after negative mentions, +0.52%</span>
-<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>neutral, +0.66% positive — widening to +3.2% / +3.3% / +4.0% by 20 days).</span>
-<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>The OLS slope of 5-day return on sentiment score is +0.18% per unit:</span>
-<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>statistically nonzero (p = 0.012) at this sample size, but R² = 0.0002.</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>trade.** Across 35,508 scored mentions with enough price history, mean</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>5-day returns step up with tone (+0.42% after negative mentions, +0.53%</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>neutral, +0.68% positive — widening to +3.2% / +3.3% / +4.1% by 20 days).</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>The OLS slope of 5-day return on sentiment score is +0.19% per unit:</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>statistically nonzero (p = 0.007) at this sample size, but R² = 0.0002.</span>
 <span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>The logistic model agrees it is weak — the implied chance of an up week</span>
 <span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>drifts only from ~53% after a very negative mention to ~55% after a very</span>
-<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>positive one (p = 0.108).</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>positive one (p = 0.076).</span>
 <span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>Two quieter findings are more interesting than the headline:</span>
 <span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a></span>
