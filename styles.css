@@ -556,3 +556,36 @@ footer .nav-footer {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
+/* Print/PDF export: strip site chrome so printed pages read like a document. */
+@media print {
+  #quarto-header,
+  .navbar,
+  .nav-footer,
+  footer.footer,
+  .sidebar,
+  #quarto-sidebar,
+  .quarto-sidebar,
+  .margin-sidebar,
+  .quarto-margin-sidebar,
+  .sidebar-navigation,
+  .page-navigation,
+  .quarto-navigation,
+  #quarto-appendix,
+  .code-tools-button,
+  .quarto-code-tools,
+  .anchorjs-link,
+  #quarto-search,
+  .aa-Autocomplete,
+  .quarto-title-block nav,
+  .portal-attribution {
+    display: none !important;
+  }
+  body { padding: 0 !important; margin: 0 !important; }
+  #quarto-content { padding: 0 !important; margin: 0 !important; }
+  #quarto-document-content { padding: 0 !important; }
+  main.content, .page-columns, .content { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .column-body, .column-page, .column-page-inset { grid-column: auto !important; }
+  img { max-width: 100% !important; page-break-inside: avoid; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
