@@ -1,0 +1,409 @@
+---
+title: "MatthewPart"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+
+# load packages
+library(tidyverse)
+library(invgamma)
+library(knitr)
+
+# load data
+data_file <- "2025_bahrain_miami_race_fastest_laps.csv"
+if (!file.exists(data_file)) {
+  data_file <- file.path("STAT-251-Final-Project", data_file)
+}
+
+d <- read_csv(data_file, show_col_types = FALSE)
+miami <- d |> filter(circuit == "Miami") |> pull(lap_duration)
+sakhir <- d |> filter(circuit == "Sakhir") |> pull(lap_duration)
+
+# prior choices
+m_m <- 98
+v_m <- 2
+m_s <- 95
+v_s <- 2
+a_m <- 4.47
+b_m <- 94.44
+a_s <- 4.47
+b_s <- 94.44
+
+# mean update
+update_mu <- function(sigma2, ys, m, v) {
+  n <- length(ys)
+  v_star <- 1 / (n / sigma2 + 1 / v)
+  m_star <- v_star * (n * mean(ys) / sigma2 + m / v)
+  rnorm(1, m_star, sqrt(v_star))
+}
+
+# variance update
+update_sigma2 <- function(mu, ys, a, b) {
+  n <- length(ys)
+  a_star <- a + n / 2
+  b_star <- b + 0.5 * sum((ys - mu)^2)
+  rinvgamma(1, shape = a_star, rate = b_star)
+}
+
+# Gibbs sampler
+gibbs <- function(ys, m, v, a, b, J) {
+  mu <- numeric(J)
+  sigma2 <- numeric(J)
+  mu[1] <- mean(ys)
+  sigma2[1] <- var(ys)
+
+  for (j in 2:J) {
+    mu[j] <- update_mu(sigma2[j - 1], ys, m, v)
+    sigma2[j] <- update_sigma2(mu[j], ys, a, b)
+  }
+
+  list(mu = mu, sigma2 = sigma2)
+}
+
+# run sampler
+set.seed(251)
+J <- 10000
+burn <- 1000
+miami_samples <- gibbs(miami, m_m, v_m, a_m, b_m, J)
+sakhir_samples <- gibbs(sakhir, m_s, v_s, a_s, b_s, J)
+
+# posterior difference
+mu_m <- miami_samples$mu[-(1:burn)]
+mu_s <- sakhir_samples$mu[-(1:burn)]
+delta <- mu_m - mu_s
+post_mean <- mean(delta)
+post_sd <- sd(delta)
+post_ci <- quantile(delta, c(0.025, 0.975))
+p_miami_faster <- mean(delta < 0)
+p_bahrain_faster <- mean(delta > 0)
+
+# difference prior
+m_delta <- m_m - m_s
+v_delta <- v_m + v_s
+```
+
+## Results
+
+For this analysis, we compared the two circuits using $\Delta=\mu_{\text{Miami}}-\mu_{\text{Sakhir}}$. Negative values indicate that Miami had faster average fastest lap times. The posterior mean for $\Delta$ is -4.15 seconds, with a posterior standard deviation of 0.93 seconds. The 95% posterior credible interval is (-5.90, -2.25). Since the entire interval is below 0, there is a 95% posterior probability that the mean fastest lap time is between about 2.25 and 5.90 seconds lower at Miami than at Sakhir.
+
+The posterior probability that Miami has the lower mean is approximately 1. The original alternative was $\mu_{\text{Sakhir}}<\mu_{\text{Miami}}$, so its posterior probability is approximately 0. These results do not support our original directional prediction and instead provide strong evidence that Miami's mean fastest lap time is lower.
+
+```{r}
+#| echo: false
+#| fig-cap: "Prior and posterior distributions for the Miami minus Sakhir mean difference."
+#| fig-width: 6
+#| fig-height: 3.5
+
+prior_delta <- tibble(
+  delta = seq(-12, 8, length.out = 1000),
+  density = dnorm(
+    seq(-12, 8, length.out = 1000),
+    mean = m_delta,
+    sd = sqrt(v_delta)
+  )
+)
+
+ggplot() +
+  geom_line(
+    data = prior_delta,
+    aes(x = delta, y = density, color = "Prior"),
+    linewidth = 1
+  ) +
+  geom_density(
+    data = tibble(delta = delta),
+    aes(x = delta, color = "Posterior"),
+    linewidth = 1
+  ) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  scale_color_manual(
+    values = c("Prior" = "gray40", "Posterior" = "steelblue")
+  ) +
+  labs(
+    x = "Miami minus Sakhir mean difference (seconds)",
+    y = "Density",
+    color = "Distribution"
+  ) +
+  theme_minimal()
+```
+
+## Discussion
+
+The results suggest that the mean fastest lap time at Miami was lower than at Sakhir. Based on the posterior distribution, Miami was about 4.15 seconds faster on average. One limitation is that the analysis only used one race at each circuit and 19 drivers per group. The model also treats Miami and Sakhir as independent groups even though the same drivers raced at both tracks. We did not account for weather, tire choices, traffic, or team and car differences, so we cannot conclude that the track layout alone caused the difference. Future work could use multiple seasons and additional circuits, or include driver and team effects, to better answer the research question.
+
+## Appendix
+
+The first code chunk contains the report code. The second code chunk contains the analysis code.
+
+```{r}
+#| eval: false
+#| echo: true
+
+# report setup
+library(tidyverse)
+library(ggplot2)
+library(patchwork)
+
+data <- vroom::vroom("2025_bahrain_miami_race_fastest_laps.csv")
+
+# report data setup
+data_file <- "2025_bahrain_miami_race_fastest_laps.csv"
+d <- read_csv(data_file, show_col_types = FALSE) |>
+  mutate(location = factor(circuit, levels = c("Miami", "Sakhir")))
+
+miami <- d |>
+  filter(location == "Miami") |>
+  pull(lap_duration)
+
+bahrain <- d |>
+  filter(location == "Sakhir") |>
+  pull(lap_duration)
+
+# lap time plots
+hist_plot <- ggplot(d, aes(x = lap_duration, fill = location)) +
+  geom_histogram(alpha = 0.6, position = "identity", bins = 12) +
+  labs(
+    title = "Fastest Lap Times",
+    x = "Fastest lap time (seconds)",
+    y = "Count",
+    fill = "Location"
+  ) +
+  theme_minimal()
+
+box_plot <- ggplot(d, aes(x = location, y = lap_duration, fill = location)) +
+  geom_boxplot(alpha = 0.6) +
+  labs(
+    title = "Fastest Lap Times by Location",
+    x = "Location",
+    y = "Fastest lap time (seconds)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+hist_plot + box_plot
+
+# normality check
+ggplot(d, aes(sample = lap_duration)) +
+  stat_qq() +
+  stat_qq_line() +
+  facet_wrap(~location) +
+  labs(
+    title = "Normality Check",
+    x = "Normal quantiles",
+    y = "Sample quantiles"
+  ) +
+  theme_minimal()
+
+# circuit density plots
+MIA <- data %>%
+  filter(circuit == "Miami")
+
+MIA_density <- ggplot(data = MIA, aes(x = lap_duration)) +
+  geom_density(fill = "red2", alpha = 0.5) +
+  labs(
+    title = "Density Plot for Miami Circuit \n Fastest Lap Times",
+    x = "Lap Duration",
+    y = "Density"
+  ) +
+  theme_minimal()
+
+BIC <- data %>%
+  filter(circuit == "Sakhir")
+
+BIC_density <- ggplot(data = BIC, aes(x = lap_duration)) +
+  geom_density(fill = "red2", alpha = 0.5) +
+  labs(
+    title = "Density Plot for Bahrain Circuit \n Fastest Lap Times",
+    x = "Lap Duration",
+    y = "Density"
+  ) +
+  theme_minimal()
+
+MIA_density + BIC_density
+```
+
+```{r}
+#| eval: false
+#| echo: true
+
+# load packages
+library(tidyverse)
+library(invgamma)
+library(knitr)
+
+# load data
+d <- read_csv(
+  "2025_bahrain_miami_race_fastest_laps.csv",
+  show_col_types = FALSE
+)
+
+# split circuits
+miami <- d |>
+  filter(circuit == "Miami") |>
+  pull(lap_duration)
+
+sakhir <- d |>
+  filter(circuit == "Sakhir") |>
+  pull(lap_duration)
+
+# summarize data
+d |>
+  group_by(circuit) |>
+  summarise(
+    n = n(),
+    mean = mean(lap_duration),
+    sd = sd(lap_duration),
+    min = min(lap_duration),
+    max = max(lap_duration)
+  ) |>
+  kable(digits = 3)
+
+# prior choices
+m_m <- 98
+v_m <- 2
+m_s <- 95
+v_s <- 2
+a_m <- 4.47
+b_m <- 94.44
+a_s <- 4.47
+b_s <- 94.44
+
+# mean update
+update_mu <- function(sigma2, ys, m, v) {
+  n <- length(ys)
+  v_star <- 1 / (n / sigma2 + 1 / v)
+  m_star <- v_star * (n * mean(ys) / sigma2 + m / v)
+  rnorm(1, m_star, sqrt(v_star))
+}
+
+# variance update
+update_sigma2 <- function(mu, ys, a, b) {
+  n <- length(ys)
+  a_star <- a + n / 2
+  b_star <- b + 0.5 * sum((ys - mu)^2)
+  rinvgamma(1, shape = a_star, rate = b_star)
+}
+
+# Gibbs sampler
+gibbs <- function(ys, m, v, a, b, J) {
+  mu <- numeric(J)
+  sigma2 <- numeric(J)
+  mu[1] <- mean(ys)
+  sigma2[1] <- var(ys)
+
+  for (j in 2:J) {
+    mu[j] <- update_mu(sigma2[j - 1], ys, m, v)
+    sigma2[j] <- update_sigma2(mu[j], ys, a, b)
+  }
+
+  list(mu = mu, sigma2 = sigma2)
+}
+
+# run sampler
+set.seed(251)
+J <- 10000
+burn <- 1000
+miami_samples <- gibbs(miami, m_m, v_m, a_m, b_m, J)
+sakhir_samples <- gibbs(sakhir, m_s, v_s, a_s, b_s, J)
+
+# check Miami convergence
+plot(
+  miami_samples$mu,
+  type = "l",
+  xlab = "Iteration",
+  ylab = expression(mu[Miami]),
+  main = "Miami mean trace plot"
+)
+
+plot(
+  miami_samples$sigma2,
+  type = "l",
+  xlab = "Iteration",
+  ylab = expression(sigma[Miami]^2),
+  main = "Miami variance trace plot"
+)
+
+# check Sakhir convergence
+plot(
+  sakhir_samples$mu,
+  type = "l",
+  xlab = "Iteration",
+  ylab = expression(mu[Sakhir]),
+  main = "Sakhir mean trace plot"
+)
+
+plot(
+  sakhir_samples$sigma2,
+  type = "l",
+  xlab = "Iteration",
+  ylab = expression(sigma[Sakhir]^2),
+  main = "Sakhir variance trace plot"
+)
+
+# drop burn-in
+mu_m <- miami_samples$mu[-(1:burn)]
+mu_s <- sakhir_samples$mu[-(1:burn)]
+sigma2_m <- miami_samples$sigma2[-(1:burn)]
+sigma2_s <- sakhir_samples$sigma2[-(1:burn)]
+
+# posterior difference
+delta <- mu_m - mu_s
+m_delta <- m_m - m_s
+v_delta <- v_m + v_s
+
+# summarize results
+post_results <- tibble(
+  quantity = c(
+    "Posterior mean",
+    "Posterior SD",
+    "Lower 95%",
+    "Upper 95%",
+    "P(Miami faster)",
+    "P(Original alternative)"
+  ),
+  estimate = c(
+    mean(delta),
+    sd(delta),
+    quantile(delta, 0.025),
+    quantile(delta, 0.975),
+    mean(delta < 0),
+    mean(delta > 0)
+  )
+)
+
+post_results |> kable(digits = 3)
+
+# plot prior posterior
+prior_delta <- tibble(
+  delta = seq(-12, 8, length.out = 1000),
+  density = dnorm(
+    delta,
+    mean = m_delta,
+    sd = sqrt(v_delta)
+  )
+)
+
+ggplot() +
+  geom_line(
+    data = prior_delta,
+    aes(x = delta, y = density, color = "Prior"),
+    linewidth = 1
+  ) +
+  geom_density(
+    data = tibble(delta = delta),
+    aes(x = delta, color = "Posterior"),
+    linewidth = 1
+  ) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  scale_color_manual(
+    values = c("Prior" = "gray40", "Posterior" = "steelblue")
+  ) +
+  labs(
+    x = "Miami minus Sakhir mean difference (seconds)",
+    y = "Density",
+    color = "Distribution"
+  ) +
+  theme_minimal()
+```

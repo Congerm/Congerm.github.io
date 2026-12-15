@@ -1,0 +1,303 @@
+---
+title: "Fomula-1 Bayes Analysis"
+format: pdf
+editor: visual
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+library(tidyverse)
+library(ggplot2)
+library(invgamma)
+data <- vroom::vroom('2025_bahrain_miami_race_fastest_laps.csv')
+
+update.mu <- function(sigma2,ys,m,v){
+  n <- length(ys)
+  vstar = 1/(n/sigma2 + 1/v)
+  ybar <- mean(ys)
+  mstar = vstar * (n*ybar/sigma2 + m/v)
+  rnorm(1, mstar, sqrt(vstar))
+}
+
+update.var <- function(mu,ys,a,b){
+  n <- length(ys)
+  astar <- a + n/2
+  bstar <- b + 0.5*sum((ys-mu)^2)
+  invgamma::rinvgamma(1, shape = astar, rate = bstar)
+}
+
+gibbs_nnig <- function(ys, m, v, a, b, J){
+  mu.draws <- numeric(J)
+  sigma2.draws <- numeric(J)
+  
+  mu.draws[1] <- mean(ys)
+  sigma2.draws[1] <- var(ys)
+  
+  for(j in 2:J){
+    mu.draws[j] <- update.mu(sigma2 = sigma2.draws[j-1],
+                             ys = ys,
+                             m = m,
+                             v = v)
+    sigma2.draws[j] <- update.var(mu = mu.draws[j],
+                                  ys = ys,
+                                  a = a,
+                                  b = b)
+  }
+  
+  list(mu = mu.draws, sigma2 = sigma2.draws)
+}
+
+```
+
+
+```{r}
+head(data)
+```
+
+```{r}
+Miami <- data %>%
+  filter(circuit == "Miami")
+
+Sakhir <- data %>%
+  filter(circuit == "Sakhir")
+
+
+mean(Miami$lap_duration)
+mean(Sakhir$lap_duration)
+
+sd(Miami$lap_duration)
+sd(Sakhir$lap_duration)
+
+
+```
+
+Choosing a prior distribution for $\sigma$
+
+Miami:
+
+Step 1: Our best guess of how many seconds will Miami vary
+
+A: I think it will vary by about 0.5 seconds
+
+```{r}
+# square my belief
+
+myGuess <- 5
+
+```
+
+Step 2: Uncertainty about my belief on sigma
+
+A: I think that my guess on the variance of sigma will vary by +-0.3
+
+```{r}
+sd <- 1.5
+
+ig_from_sigma_mom <- function(mean_sigma, sd_sigma) {
+stopifnot(mean_sigma > 0, sd_sigma > 0)
+mean_var <- mean_sigma^2
+sd_var <- 2 * mean_sigma * sd_sigma
+a <- 2 + (mean_var^2)/(sd_var^2)
+b <- mean_var * (a - 1)
+list(a = a, b = b)
+}
+
+Prior_ab <- ig_from_sigma_mom(myGuess, sd)
+
+print(Prior_ab)
+
+```
+
+Sakhir:
+
+```{r}
+mean_sig <- 0.7
+sd_sigma <- .5/2
+
+Prior_ab <- ig_from_sigma_mom(mean_sig, sd_sigma)
+
+print(Prior_ab)
+```
+
+```{r}
+# miami
+
+a_m <- 4.47
+b_m <- 94.44
+
+# Sakhir
+
+a_s <- 4.47
+b_s <- 94.44
+
+m_m <- 98
+v_m <- 2
+
+m_s <- 95
+v_s <- 2
+
+J <- 1000
+
+miami_samples <- gibbs_nnig(Miami$lap_duration, m_m, v_m, a_m, b_m, J)
+sakhir_samples <- gibbs_nnig(Sakhir$lap_duration, m_s, v_s, a_s, b_s, J)
+
+
+## Trace plot of the mu draws
+plot(miami_samples$mu, type="l", ylab=expression(mu),
+     main=expression(paste("Trace plot for ",expression(mu))))
+
+## Trace plot of the sigma2 draws
+plot(miami_samples$sigma2, type="l", ylab=expression(sigma^2),
+     main=expression(paste("Trace plot for ",expression(sigma^2))))
+```
+trace plots for sakhir
+
+```{r}
+
+## Trace plot of the mu draws
+plot(sakhir_samples$mu, type="l", ylab=expression(mu),
+     main=expression(paste("Trace plot for ",expression(mu))))
+
+## Trace plot of the sigma2 draws
+plot(sakhir_samples$sigma2, type="l", ylab=expression(sigma^2),
+     main=expression(paste("Trace plot for ",expression(sigma^2))))
+```
+The burn in is about 50-100, I will throw out those observations and make inference on the rest
+
+
+```{r}
+burn_in <- 100
+
+miami_samples_mu <- miami_samples$mu[-(1:burn_in)]
+miami_samples_s <- miami_samples$sigma2[-(1:burn_in)]
+
+sakhir_samples_mu <- sakhir_samples$mu[-(1:burn_in)]
+sakhir_samples_s <- sakhir_samples$sigma2[-(1:burn_in)]
+```
+
+
+plots
+
+```{r}
+x <- seq(88,110, by = 0.01)
+plot(x, dnorm(x, mean = m_m, sd = sqrt(v_m)), type = 'l', col = 'pink',lwd = 2,
+     ylim = c(0, max(
+       dnorm(x, mean = m_m, sd = sqrt(v_m)),
+       density(miami_samples_mu)$y
+     )),xlab = expression(mu),
+     ylab = "Density",
+     main = paste0(expression("Prior and Posterior of " ~ mu), " (Miami)"))
+lines(density(miami_samples_mu), col = 'royalblue', lwd = 2)
+legend(
+  "topright",
+  legend = c("Prior", "Posterior"),
+  col = c("pink", "royalblue"),
+  lwd = 2
+)
+```
+
+```{r}
+x <- seq(92,100, by = 0.01)
+plot(x, dnorm(x, mean = m_s, sd = sqrt(v_s)), type = 'l', col = 'pink',lwd = 2,
+     ylim = c(0, max(
+       dnorm(x, mean = m_s, sd = sqrt(v_s)),
+       density(sakhir_samples_mu)$y
+     )),xlab = expression(mu),
+     ylab = "Density",
+     main = paste0(expression("Prior and Posterior of " ~ mu), " (Sakhir)"))
+lines(density(sakhir_samples_mu), col = 'royalblue', lwd = 2)
+legend(
+  "topleft",
+  legend = c("Prior", "Posterior"),
+  col = c("pink", "royalblue"),
+  lwd = 2
+)
+```
+
+```{r}
+x <- seq(0,40, by = 0.01)
+plot(x, dinvgamma(x, shape = a_m, rate = b_m), type = 'l', col = 'pink',lwd = 2,
+     ylim = c(0, max(
+       dinvgamma(x, shape = a_m, rate = b_m),
+       density(miami_samples_s)$y
+     )),xlab = expression(sigma^2 ),
+     ylab = "Density",
+     main = paste0(expression("Prior and Posterior of " ~ sigma^2), " (Miami)"))
+lines(density(miami_samples_s), col = 'royalblue', lwd = 2)
+legend(
+  "topright",
+  legend = c("Prior", "Posterior"),
+  col = c("pink", "royalblue"),
+  lwd = 2
+)
+```
+
+```{r}
+x <- seq(0,45, by = 0.01)
+plot(x, dinvgamma(x, shape = a_s, rate = b_s), type = 'l', col = 'pink',lwd = 2,
+     ylim = c(0, max(
+       dinvgamma(x, shape = a_s, rate = b_s),
+       density(sakhir_samples_s)$y
+     )),xlab = expression(sigma^2 ),
+     ylab = "Density",
+     main = paste0(expression("Prior and Posterior of " ~ sigma^2), " (Sakhir)"))
+lines(density(sakhir_samples_s), col = 'royalblue', lwd = 2)
+legend(
+  "topright",
+  legend = c("Prior", "Posterior"),
+  col = c("pink", "royalblue"),
+  lwd = 2
+)
+```
+
+```{r}
+plot(density(miami_samples_mu), col = 'pink',lwd = 2,
+     ylim = c(0, max(
+       density(miami_samples_mu)$y,
+       density(sakhir_samples_mu)$y
+     )),
+     xlim = c(90,100)
+     ,xlab = expression(mu),
+     ylab = "Density",
+     main = paste0(expression("Prior and Posterior of " ~ mu), " (Miami)"))
+lines(density(sakhir_samples_mu), col = 'royalblue', lwd = 2)
+legend(
+  "topright",
+  legend = c("Miami", "Sakhir"),
+  col = c("pink", "royalblue"),
+  lwd = 2
+)
+```
+Inference
+
+```{r}
+mean(miami_samples_mu)
+mean(sakhir_samples_mu)
+
+mean(miami_samples_s)
+mean(sakhir_samples_s)
+```
+```{r}
+circuit_dif <- miami_samples_mu - sakhir_samples_mu
+
+plot(density(circuit_dif), lwd = 3, col = 'red',
+     main = expression(mu[Miami] - mu[Sakhir]),
+     xlab = "Difference")
+
+quantile(circuit_dif, c(0.025, 0.975))
+```
+ratio difference
+
+```{r}
+ratio <- miami_samples_s/sakhir_samples_s
+
+plot(density(ratio), lwd = 3, col = 'orchid4', 
+     main = expression(sigma[Miami]^2/sigma[Sakhir]^2), 
+     xlab = 'Variance Ratio')
+
+quantile(ratio, c(0.025, 0.975))
+```
+

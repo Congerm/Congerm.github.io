@@ -3,6 +3,7 @@
     "listing": "/projects/index.html",
     "items": [
       "/projects/data-portal.html",
+      "/projects/f1-yellow-flags.html",
       "/projects/gc-analysis.html",
       "/projects/post-earnings-drift.html",
       "/projects/utah-housing.html"
@@ -11,8 +12,12 @@
   {
     "listing": "/articles/index.html",
     "items": [
+      "/articles/armd-clinical-trial.html",
       "/articles/blog-apply-vs-vectorized.html",
       "/articles/blog-data-acquisition.html",
+      "/articles/crop-water-stress.html",
+      "/articles/f1-lap-times.html",
+      "/articles/houston-heat.html",
       "/articles/pead-report.html",
       "/articles/stat469-company-growth.html",
       "/articles/stat469-food-cost.html",

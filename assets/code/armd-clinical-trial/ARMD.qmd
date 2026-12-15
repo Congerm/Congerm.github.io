@@ -1,0 +1,132 @@
+---
+title: "ARMD Clinical Trial Analysis"
+format: pdf
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+library(tidyverse)
+library(nlme)
+library(multcomp)
+
+armd <- vroom::vroom("../DATA/ARMD.txt", delim = " ", show_col_types = FALSE)
+```
+
+# Introduction
+
+This trial followed 50 patients with age-related macular degeneration for one year after randomization. 18 patients got interferon-$\alpha$ and 32 got placebo. Each patient's vision, measured as letters read on a standard chart, was recorded at baseline and at weeks 4, 12, 24, and 52. The question is whether the treatment slows vision loss and whether treated patients see better at the end of the study.
+
+# EDA
+
+```{r}
+# average vision for each treatment group at each visit
+armd %>%
+	group_by(Trt, Time) %>%
+	summarise(Vision = mean(Vision)) %>%
+	ggplot(aes(x = Time, y = Vision,
+	           color = factor(Trt, levels = 0:1, labels = c("Placebo", "Interferon")))) +
+	geom_line() +
+	geom_point() +
+	scale_x_continuous(breaks = c(4, 12, 24, 52)) +
+	labs(color = "Treatment", x = "Week")
+```
+
+Both groups start at the same place, about 53 letters, which is expected in a randomized trial. After that the groups split. Placebo patients lose vision steadily all year, ending at about 37 letters on average. Treated patients hold fairly steady through week 24 and only decline in the back half, ending around 46. By week 52 the treated group is about 9 letters ahead on average. The trend looks close to linear for placebo and slower but still downward for treatment, so vision loss is slowed, not stopped.
+
+One more thing worth checking before modeling is whether repeated measurements on the same patient are correlated, since that affects which model is valid.
+
+```{r}
+# residuals from a plain regression, reshaped to one row per patient, then correlated
+armd %>%
+	lm(Vision ~ Baseline + Trt * Time, data = .) %>%
+	resid() %>%
+	matrix(ncol = 4, byrow = TRUE) %>%
+	cor()
+```
+
+The residuals are clearly correlated within a patient, up to about 0.52. That makes sense because some patients just have better eyes than others throughout the study. A regular linear model assumes independent errors, so it would be wrong here. This is exactly the situation the longitudinal models from class are built for.
+
+# Model
+
+The model is a generalized least squares fit with an unstructured correlation matrix for the repeated measurements on each subject. The fixed part is
+
+$$\text{Vision} = \beta_0 + \beta_1 \text{Baseline} + \beta_2 \text{Trt} + \beta_3 \text{Time} + \beta_4 \text{Trt}\times\text{Time} + \varepsilon$$
+
+where the four errors for each patient are allowed to be correlated in an unstructured way. In words, each patient's vision is predicted from their baseline score plus a linear decline over time, and the treatment can shift both the starting level and the rate of decline.
+
+```{r}
+# GLS with unstructured within-subject correlation
+base_model <- gls(Vision ~ Baseline + Trt + Time, data = armd,
+                  correlation = corSymm(form = ~ 1 | Subject))
+int_model <- gls(Vision ~ Baseline + Trt * Time, data = armd,
+                 correlation = corSymm(form = ~ 1 | Subject))
+anova(base_model, int_model)
+summary(int_model)$tTable
+sigma(int_model)
+cor(fitted(int_model), armd$Vision)^2
+```
+
+Reading the parameters in context. $\beta_0$ is the expected vision at week 0 for a placebo patient with a baseline of 0, which is not very meaningful on its own. $\beta_1$, about 0.70, says each extra baseline letter is worth about 0.7 letters at follow up no matter the treatment. $\beta_2$ is the treatment difference at week 0 and is essentially zero, about -0.23, which matches randomization. $\beta_3$, about -0.33, is the placebo group's vision loss in letters per week. $\beta_4$, about 0.16, is how much the treatment reduces that weekly loss, so treated patients decline at about -0.17 letters per week. The interaction is significant (p-value 0.003), so the treatment really does change the slope, and the model explains about 64% of the variation in vision scores.
+
+Checking the assumptions.
+
+```{r}
+# decorrelated residuals: correlation should be gone if corSymm did its job
+decorr_resid <- residuals(int_model, type = "normalized") %>% as.numeric()
+decorr_resid %>% matrix(ncol = 4, byrow = TRUE) %>% cor()
+ggplot() +
+	geom_histogram(aes(x = decorr_resid, y = after_stat(density))) +
+	stat_function(fun = dnorm, color = "red")
+ggplot() +
+	geom_point(aes(x = fitted(int_model), y = decorr_resid))
+```
+
+```{r}
+ks.test(decorr_resid, "pnorm", mean = 0, sd = 1)
+lmtest::bptest(decorr_resid ~ fitted(int_model))
+```
+
+After the model decorrelates the errors, the within-patient correlations drop to almost zero, under 0.08. The histogram looks normal (KS test p-value 0.557) and the residual plot shows no trend or fan shape (Breusch-Pagan p-value 0.082). The assumptions hold up.
+
+# Does interferon-$\alpha$ stop vision loss?
+
+```{r}
+# treated slope is Time + Trt:Time; placebo slope is Time alone
+confint(int_model)["Time", , drop = FALSE]
+
+K <- matrix(as.numeric(names(coef(int_model)) %in% c("Time", "Trt:Time")), nrow = 1)
+summary(glht(int_model, linfct = K))
+confint(glht(int_model, linfct = K))$confint
+```
+
+No, it does not stop it. The treated slope is -0.167 letters per week (95% CI -0.25 to -0.08, p-value < 0.001), which is still clearly negative. But the treatment cuts the loss roughly in half. Placebo patients lose 0.33 letters per week while treated patients lose 0.17, a difference of 0.16 letters per week (p-value 0.003). Over 52 weeks that adds up fast, about 17 letters lost on placebo versus about 9 on treatment.
+
+# Is vision better at 52 weeks?
+
+```{r}
+# week-52 adjusted difference is Trt + 52 * (Trt:Time)
+K52 <- matrix(as.numeric(names(coef(int_model)) == "Trt") +
+	              52 * as.numeric(names(coef(int_model)) == "Trt:Time"), nrow = 1)
+summary(glht(int_model, linfct = K52))
+confint(glht(int_model, linfct = K52))$confint
+
+# predicted 52-week vision at the mean baseline of 53.9
+nd <- data.frame(Subject = 1, Time = 52, Trt = c(0, 1),
+                 Baseline = mean(armd$Baseline))
+predict(int_model, newdata = nd)
+```
+
+Yes, and it is a real difference, not just noise. Controlling for baseline score, treated patients read about 8.2 more letters than placebo patients at week 52 (95% CI 4.2 to 12.2, p-value < 0.001). For an average baseline patient the model predicts about 46 letters on treatment versus 37 on placebo, which is roughly a line and a half more on the vision chart.
+
+# Conclusion
+
+Interferon-$\alpha$ does not stop vision loss from macular degeneration, but it slows it by about half and leaves patients with about 8 more letters of vision after one year. That is a meaningful benefit even if the disease still progresses.
+
+# Appendix: R code
+
+```{r, echo=TRUE, eval=FALSE, code=unlist(knitr::knit_code$get())}
+```

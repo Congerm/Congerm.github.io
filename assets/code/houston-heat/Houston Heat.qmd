@@ -1,0 +1,135 @@
+---
+title: "Houston Heat-Related Illness"
+format: html
+editor: visual
+---
+
+```{r setup, include=FALSE}
+library(sf)
+library(dplyr)
+library(ggplot2)
+library(viridis)
+library(spmodel)
+library(spdep)
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+# Heat Related Illness Prevention
+
+## Data and Relative Risk
+
+Census block-group data on heat-related illness reports from last summer.
+Relative risk compares each block's rate to the city-wide rate (0.5 added to
+counts so blocks with zero reports still get a finite log risk).
+
+```{r data}
+dat <- st_read("Data/HoustonHeat.shp")
+dat <- st_make_valid(dat)
+
+dat <- dat %>%
+  filter(Population > 0) %>%
+  mutate(RR = (Count + 0.5) / (Population * (sum(Count) / sum(Population))),
+         log_RR = log(RR))
+
+nrow(dat)
+```
+
+## EDA
+
+```{r map_raw}
+ggplot(dat) +
+  geom_sf(aes(fill = log_RR), color = NA) +
+  scale_fill_viridis() +
+  labs(fill = "log RR") +
+  theme_void()
+```
+
+High- and low-risk blocks visibly cluster, and Moran's I confirms it.
+
+```{r moran}
+nb <- poly2nb(dat)
+islands <- which(lengths(nb) == 0)
+islands
+moran.test(dat$log_RR, nb2listw(nb))
+```
+
+## The Model
+
+Conditional autoregressive (CAR) model on log relative risk, queen contiguity
+weights via `spautor`.
+
+```{r model, cache=TRUE}
+car_model <- spautor(log_RR ~ NOAC + MED_AGE + HispanicPC + BlackPCT + under5PCT +
+                       over65PCT + povertyPCT + alonePCT + MinTemp,
+                     data = dat, spcov_type = "car")
+summary(car_model)
+```
+
+```{r fit}
+pseudoR2(car_model)
+```
+
+## Validation
+
+```{r validation}
+dat$r <- rstandard(car_model)
+
+# equal variance
+ggplot(dat, aes(x = fitted(car_model), y = r)) +
+  geom_point(alpha = 0.4) + geom_hline(yintercept = 0, color = "red")
+
+# normality
+ggplot(dat, aes(x = r)) + geom_histogram(bins = 40)
+ks.test(dat$r, "pnorm")
+
+# remaining spatial correlation in residuals
+moran.test(dat$r, nb2listw(poly2nb(dat)))
+```
+
+## Results for the Flyer
+
+Significant factors (p < 0.05): `NOAC`, `under5PCT`, `over65PCT`, `MinTemp`.
+
+```{r factors}
+s <- summary(car_model)$coefficients$fixed
+s[s$p < 0.05, ]
+```
+
+Model-based risk map — fitted log relative risk per block.
+
+```{r map_model}
+dat$fitted_RR <- fitted(car_model)
+
+ggplot(dat) +
+  geom_sf(aes(fill = fitted_RR), color = NA) +
+  scale_fill_viridis() +
+  labs(fill = "Fitted\nlog RR") +
+  theme_void()
+```
+
+High-contrast version binned into risk levels for the flyer.
+
+```{r map_flyer}
+dat <- dat %>%
+  mutate(risk_level = cut(fitted_RR,
+                          breaks = quantile(fitted_RR, c(0, 0.25, 0.5, 0.75, 1)),
+                          labels = c("Low", "Below avg", "Above avg", "High"),
+                          include.lowest = TRUE))
+
+risk_map <- ggplot(dat) +
+  geom_sf(aes(fill = risk_level), color = NA) +
+  scale_fill_manual(values = c("Low" = "#2c7fb8", "Below avg" = "#7fcdbb",
+                               "Above avg" = "#fdae61", "High" = "#d7301f")) +
+  labs(fill = "Heat illness\nrisk") +
+  theme_void() +
+  theme(legend.position = "bottom")
+
+risk_map
+ggsave("risk_map.png", risk_map, width = 7, height = 7, dpi = 300, bg = "white")
+```
+
+# R code appendix
+
+```{r appendix, echo=FALSE}
+knitr::knit_code$get()
+```
